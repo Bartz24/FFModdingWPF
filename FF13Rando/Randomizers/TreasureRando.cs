@@ -2,6 +2,7 @@
 using Bartz24.Docs;
 using Bartz24.FF13;
 using Bartz24.RandoWPF;
+using Bartz24.RandoWPF.Data.Areas;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,13 +17,9 @@ public partial class TreasureRando : Randomizer
 
     public Dictionary<string, FF13ItemLocation> ItemLocations = new();
     private readonly Dictionary<string, List<string>> hintsMain = new();
-    private readonly Dictionary<string, int> hintsNotesUniqueCount = new();
-    private readonly Dictionary<string, int> hintsNotesSharedCount = new();
-    //private AssumedItemPlacementAlgorithm<FF13ItemLocation> placementAlgoNormal;
-    //private ItemPlacementAlgorithm<FF13ItemLocation> placementAlgoBackup;
-    private bool usingBackup = false;
 
-    //public ItemPlacementAlgorithm<FF13ItemLocation> PlacementAlgo => usingBackup ? placementAlgoBackup : placementAlgoNormal;
+    public FF13ItemPlacer ItemPlacer { get; set; }
+    public AreaGraph AreaGraph { get; set; }
 
     public TreasureRando(SeedGenerator randomizers) : base(randomizers) { }
 
@@ -121,15 +118,9 @@ public partial class TreasureRando : Randomizer
         AddTreasure("z_shp_12_06", "key_shop_06", 1);
         AddTreasure("z_shp_13_03", "key_shop_03", 1);
 
-        List<string> hintsNotesLocations = hintData.Values.SelectMany(h => h.Areas).ToList();
-        List<string> locations = ItemLocations.Values.SelectMany(t => t.Areas).Distinct().ToList();
-
-        //placementAlgoNormal = new AssumedItemPlacementAlgorithm<FF13ItemLocation>(ItemLocations, locations, Generator, 3);
-        //placementAlgoNormal.Logic = new FF13ItemPlacementLogic(placementAlgoNormal, Generator);
-
-        //placementAlgoBackup = new ItemPlacementAlgorithm<FF13ItemLocation>(ItemLocations, locations, Generator, -1);
-        //placementAlgoBackup.Logic = new FF13ItemPlacementLogic(placementAlgoBackup, Generator);
-
+        AreaGraph = new(Generator);
+        AreaGraph.ReadFromCSVs(@"data\areas.csv", @"data\areaConnections.csv");
+        AreaGraph.VerifyIntegrity();
     }
 
     public void AddTreasure(string newName, string item, int count)
@@ -152,24 +143,16 @@ public partial class TreasureRando : Randomizer
         {
             FF13Flags.Items.Treasures.SetRand();
 
-            Dictionary<string, double> areaMults = ItemLocations.Values.SelectMany(t => t.Areas).Distinct().ToDictionary(s => s, _ => RandomNum.RandInt(10, 200) * 0.01d);
-            //if (!placementAlgoNormal.Randomize(new List<string>(), areaMults))
+            ItemPlacer = new(Generator, AreaGraph);
+            ItemPlacer.Replacements = ItemLocations.Values.ToOrderedSet();
+            ItemPlacer.PossibleLocations = ItemLocations.Values.ToOrderedSet();
+            ItemPlacer.PlaceItems();
+            ItemPlacer.ApplyToGameData();
+
+            if (FF13Flags.Items.StartingEquip.FlagEnabled)
             {
-                usingBackup = true;
-                //placementAlgoBackup.Randomize(placementAlgoBackup.Logic.GetNewAreasAvailable(new Dictionary<string, int>(), new List<string>()), areaMults);
+                RandomizeStartingWeapons();
             }
-
-            RandoUI.SetUIProgressDeterminate("Randomizing Treasure Data...", 60, 100);
-
-            // Update hints again to reflect actual numbers
-            //PlacementAlgo.HintsByLocation.ForEach(l =>
-            //{
-            //int uniqueCount = ItemLocations.Keys.Where(t => PlacementAlgo.Placement.ContainsKey(t) && ItemLocations[t].Areas.Count == 1 && ItemLocations[t].Areas[0] == l && PlacementAlgo.Logic.IsHintable(PlacementAlgo.Placement[t])).Count();
-            //hintsNotesUniqueCount.Add(l, uniqueCount);
-
-            //int sharedCount = ItemLocations.Keys.Where(t => PlacementAlgo.Placement.ContainsKey(t) && ItemLocations[t].Areas.Count > 1 && ItemLocations[t].Areas.Contains(l) && PlacementAlgo.Logic.IsHintable(PlacementAlgo.Placement[t])).Count();
-            //hintsNotesSharedCount.Add(l, sharedCount);
-            //});
 
             RandomNum.ClearRand();
         }
@@ -212,68 +195,27 @@ public partial class TreasureRando : Randomizer
 
             RandomNum.ClearRand();
         }
+    }
 
-        RandoUI.SetUIProgressDeterminate("Randomizing Treasure Data...", 90, 100);
-        if (FF13Flags.Items.Treasures.FlagEnabled)
+    private void RandomizeStartingWeapons()
+    {
+        EquipRando equipRando = Generator.Get<EquipRando>();
+        HashSet<string> usedWeapons = ItemLocations.Values.Select(l => l.GetItem(false)?.Item).Where(i => i != null && equipRando.itemData.TryGetValue(i, out ItemData data) && data.Category == "Weapon").ToHashSet();
+        int rankRange = FF13Flags.Items.ReplaceRank.Value;
+
+        foreach (FF13ItemLocation location in ItemLocations.Values.Where(l => l.ID.StartsWith("z_ini_") && l.ID.EndsWith("_wea")))
         {
-            FF13Flags.Items.Treasures.SetRand();
+            ItemData orig = equipRando.itemData[location.GetItem(true).Value.Item];
+            string prefix = orig.ID.Substring(0, "wea_xxx_".Length);
+            List<ItemData> possible = equipRando.itemData.Values.Where(i =>
+                i.ID.StartsWith(prefix) &&
+                i.Classification == ItemClassification.Junk &&
+                i.Rank >= orig.Rank - rankRange &&
+                i.Rank <= orig.Rank + rankRange).ToList();
+            string weapon = RandomNum.SelectRandomOrDefault(possible.Where(i => !usedWeapons.Contains(i.ID)))?.ID ?? orig.ID;
 
-            EquipRando equipRando = Generator.Get<EquipRando>();
-
-            List<string> remainingWeapons = equipRando.itemData.Values.Where(i => i.Category == "Weapon").Select(i => i.ID).ToList();
-
-            ItemLocations.Values.Where(t => (!t.ID.EndsWith("_wea") || FF13Flags.Items.StartingEquip.FlagEnabled) && equipRando.itemData.ContainsKey(ItemLocations[t.ID].GetItem(false).Value.Item1)).ForEach(t =>
-            {
-                (string, int) orig = ItemLocations[t.ID].GetItem(false).Value;
-                string repItem = null;
-                do
-                {
-                    string category = equipRando.itemData[orig.Item1].Category;
-                    if (FF13Flags.Items.ReplaceAny.Enabled)
-                    {
-                        category = equipRando.itemData.Values.Select(i => i.Category).Distinct().Shuffle().First();
-                    }
-
-                    int rankRange = FF13Flags.Items.ReplaceRank.Value;
-                    IEnumerable<ItemData> possible = equipRando.itemData.Values.Where(i =>
-                        i.Category == category &&
-                        i.Rank >= equipRando.itemData[orig.Item1].Rank - rankRange &&
-                        i.Rank <= equipRando.itemData[orig.Item1].Rank + rankRange &&
-                        (i.Category != "Weapon" || remainingWeapons.Contains(i.ID)));
-
-                    if (t.ID.EndsWith("_wea"))
-                    {
-                        string prefix = orig.Item1.Substring(0, "wea_xxx_".Length);
-                        possible = possible.Where(i => i.ID.StartsWith(prefix));
-                    }
-
-                    if (possible.Count() == 0)
-                    {
-                        continue;
-                    }
-
-                    repItem = possible.Shuffle().Select(i => i.ID).First();
-                } while (repItem == null);
-
-                if (equipRando.itemData[repItem].Category == "Weapon")
-                {
-                    remainingWeapons.Remove(repItem);
-                }
-
-                int repCount = equipRando.itemData[repItem].Category == "Weapon" ? 1 : orig.Item2;
-                ItemLocations[t.ID].SetItem(repItem, repCount);
-            });
-
-            ItemLocations.Values.Where(t => ItemLocations[t.ID].GetItem(false).Value.Item1 == "" || equipRando.itemData.ContainsKey(ItemLocations[t.ID].GetItem(false).Value.Item1)).ForEach(t =>
-            {
-                (string, int) orig = ItemLocations[t.ID].GetItem(false).Value;
-                if (orig.Item2 > 0)
-                {
-                    ItemLocations[t.ID].SetItem(orig.Item1, RandomNum.RandInt((int)Math.Round(Math.Max(1, orig.Item2 * 0.75)), (int)Math.Round(orig.Item2 * 1.25)));
-                }
-            });
-
-            RandomNum.ClearRand();
+            usedWeapons.Add(weapon);
+            location.SetItem(weapon, 1);
         }
     }
 

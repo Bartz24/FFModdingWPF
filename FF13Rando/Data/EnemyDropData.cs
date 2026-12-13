@@ -71,9 +71,4 @@ public class EnemyDropData : FF13ItemLocation, IDataStoreItemProvider<DataStoreB
         EnemyRando enemyRando = Generator.Get<EnemyRando>();
         return orig ? enemyRando.btCharaSpecOrig[ID] : enemyRando.btCharaSpec[ID];
     }
-
-    public override bool CanReplace(ItemLocation location)
-    {
-        throw new System.NotImplementedException();
-    }
 }

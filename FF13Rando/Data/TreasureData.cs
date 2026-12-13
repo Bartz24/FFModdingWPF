@@ -45,9 +45,4 @@ public class TreasureData : FF13ItemLocation, IDataStoreItemProvider<DataStoreTr
         TreasureRando treasureRando = Generator.Get<TreasureRando>();
         return orig ? treasureRando.treasuresOrig[ID] : treasureRando.treasures[ID];
     }
-
-    public override bool CanReplace(ItemLocation location)
-    {
-        throw new System.NotImplementedException();
-    }
 }

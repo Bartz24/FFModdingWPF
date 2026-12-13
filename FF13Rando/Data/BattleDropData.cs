@@ -45,9 +45,4 @@ public class BattleDropData : FF13ItemLocation, IDataStoreItemProvider<DataStore
         BattleRando battleRando = Generator.Get<BattleRando>();
         return orig ? battleRando.btsceneOrig[ID] : battleRando.btscene[ID];
     }
-
-    public override bool CanReplace(ItemLocation location)
-    {
-        throw new System.NotImplementedException();
-    }
 }

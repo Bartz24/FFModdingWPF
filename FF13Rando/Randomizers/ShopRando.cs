@@ -55,7 +55,7 @@ public class ShopRando : Randomizer
                 newShopContents[shop].Add(i.ID);
             });
 
-            List<ItemData> remaining = equipRando.itemData.Values.Where(i => !i.Traits.Contains("Force")).Shuffle().ToList();
+            List<ItemData> remaining = equipRando.itemData.Values.Where(i => !i.Traits.Contains("Force") && i.Category != "Key").Shuffle().ToList();
 
             shopIDs.ForEach(id =>
             {
