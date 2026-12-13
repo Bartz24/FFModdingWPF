@@ -3,22 +3,24 @@ using System.Collections.Generic;
 
 namespace FF13Rando;
 
-public class ItemData : CSVDataRow
+public class ItemData : CSVDataRow, IItem
 {
     [RowIndex(0)]
     public string ID { get; set; }
     [RowIndex(1)]
-    public string Name { get; set; }
+    public ItemClassification Classification { get; set; }
     [RowIndex(2)]
-    public string Category { get; set; }
+    public string Name { get; set; }
     [RowIndex(3)]
-    public int Rank { get; set; }
+    public string Category { get; set; }
     [RowIndex(4)]
-    public string DefaultShop { get; set; }
+    public int Rank { get; set; }
     [RowIndex(5)]
+    public string DefaultShop { get; set; }
+    [RowIndex(6)]
     public List<string> Traits { get; set; }
     public int SortIndex { get; set; }
-    [RowIndex(6)]
+    [RowIndex(7)]
     public int OverrideBuy { get; set; }
     public ItemData(string[] row) : base(row)
     {
