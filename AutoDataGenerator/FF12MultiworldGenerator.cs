@@ -60,7 +60,7 @@ internal class FF12MultiworldGenerator : BaseMultiworldGenerator
 
         EquipRando.itemData.Values.ForEach(i =>
         {
-            if (!i.Traits.Contains("Ignore"))
+            if (!i.Traits.Contains("Ignore") || i.Traits.Contains("APExport"))
             {
                 string type = "filler";
                 int weight = 0;

@@ -12,6 +12,8 @@ public class FF12ArchipelagoData : ArchipelagoData
 
     public readonly record struct FillerItemPlacement(string ID, int Index, string Item, int Amount);
 
+    public readonly record struct MoogleHint(string Text);
+
     public string Version { get; set; }
     public HashSet<string> UsedItems { get; set; }
     public List<TreasureEntry> Treasures { get; set; }
@@ -20,6 +22,7 @@ public class FF12ArchipelagoData : ArchipelagoData
     public int ElixirShop { get; set; } = -1;
     public List<SphereEntry> Spheres { get; set; }
     public List<FillerItemPlacement> FillerItemPlacements { get; set; }
+    public List<MoogleHint> MoogleHints { get; set; }
 
     public List<string> CompatibleAPVersions { get; set; } = new List<string>() { "0.7.3" };
 
@@ -67,6 +70,12 @@ public class FF12ArchipelagoData : ArchipelagoData
                        Index: (int)(long)placementData["index"],
                        Item: (string)placementData["item"],
                        Amount: (int)(long)placementData["amount"]);
+        }).ToList();
+        MoogleHints = ((List<object>)data["moogle_hints"]).Select(o =>
+        {
+            var hintData = (IDictionary<string, object>)o;
+            return new MoogleHint(
+                       Text: (string)hintData["text"]);
         }).ToList();
     }
 

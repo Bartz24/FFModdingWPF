@@ -80,6 +80,10 @@ public class TraitAmountItemReq : ItemReq
             "            caching_enabled=getattr(world, \"rule_caching_enabled\", False),\n" +
             "        )\n" +
             "\n" +
+            "    @override\n" +
+            "    def __str__(self) -> str:\n" +
+            "        return f\"HasTraitRule({self.trait}, {self.count})\"\n" +
+            "\n" +
             "    class Resolved(Rule.Resolved):\n" +
             "        trait: str\n" +
             "        item_names: tuple[str, ...]\n" +
@@ -89,7 +93,22 @@ public class TraitAmountItemReq : ItemReq
             "            return state.count_from_list(self.item_names, self.player) >= self.count\n" +
             "\n" +
             "        def item_dependencies(self) -> dict[str, set[int]]:\n" +
-            "            return {item_name: {id(self)} for item_name in self.item_names}\n";
+            "            return {item_name: {id(self)} for item_name in self.item_names}\n" +
+            "\n" +
+            "        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:\n" +
+            "            messages: list[JSONMessagePart] = [{\"text\": \"At Least \"}]\n" +
+            "            if state is None:\n" +
+            "                messages.append({\"type\": \"color\", \"color\": \"cyan\", \"text\": str(self.count)})\n" +
+            "            else:\n" +
+            "                has = state.count_from_list(self.item_names, self.player)\n" +
+            "                if has >= self.count:\n" +
+            "                    messages.append({\"type\": \"color\", \"color\": \"green\", \"text\": f\"{has}/{self.count}\"})\n" +
+            "                else:\n" +
+            "                    messages.append({\"type\": \"color\", \"color\": \"salmon\", \"text\": f\"{has}/{self.count}\"})\n" +
+            "\n" +
+            "            messages.append({\"type\": \"color\", \"color\": \"cyan\", \"text\": f\" {self.trait}\"})\n" +
+            "            messages.append({\"text\": \" items\"})\n" +
+            "            return messages\n";
     }
     public override List<T> GetOf<T>()
     {

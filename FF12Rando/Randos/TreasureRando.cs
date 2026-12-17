@@ -448,7 +448,7 @@ public partial class TreasureRando : Randomizer
         treasuresAllowed = ItemLocations.Values.Where(l => l is TreasureLocation).Select(l => l.ID).Shuffle().Take(numTreasures).ToList();
     }
 
-    public void SaveHints()
+    public virtual void SaveHints()
     {
         TextRando textRando = Generator.Get<TextRando>();
         if (HintPlacer != null && HintPlacer.Hints.Values.Select(l => l.Count).Sum() > 0)

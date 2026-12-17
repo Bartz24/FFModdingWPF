@@ -95,6 +95,10 @@ abstract class BaseMultiworldGenerator
         {
             ruleImports.Add("False_");
         }
+        if (allRuleText.Any(r => r.Contains("AtLeast(")))
+        {
+            ruleImports.Add("AtLeast");
+        }
         if (preambleList.Any(r => r.Contains("CollectionState")))
         {
             baseClassImports.Add("CollectionState");
@@ -111,6 +115,8 @@ abstract class BaseMultiworldGenerator
         if (preambleList.Count > 0)
         {
             script.Append("import dataclasses\n");
+            script.Append("from NetUtils import JSONMessagePart\n");
+            script.Append("from typing_extensions import override\n");
         }
 
         script.Append($"from typing import {string.Join(", ", typingImports.OrderBy(s => s, StringComparer.Ordinal))}\n");

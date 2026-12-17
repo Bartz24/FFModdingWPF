@@ -245,4 +245,22 @@ class APTreasureRando : TreasureRando
             return archipelagoRewardDisplays;
         }
     }
+
+    public override void SaveHints()
+    {
+        var hints = RandoFlags.GetArchipelagoData<FF12ArchipelagoData>().MoogleHints?.ToArray();
+        if (hints == null)
+        {
+            base.SaveHints();
+            return;
+        }
+        TextRando textRando = Generator.Get<TextRando>();
+
+        for (int num = 0; num < hints.Length; num++)
+        {
+            var hint = hints[num];
+            textRando.TextKeyDescriptions[256 + num].Text =
+                    "{scale:70}" + hint.Text;
+        }
+    }
 }
