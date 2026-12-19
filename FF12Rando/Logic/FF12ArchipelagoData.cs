@@ -24,7 +24,7 @@ public class FF12ArchipelagoData : ArchipelagoData
     public List<FillerItemPlacement> FillerItemPlacements { get; set; }
     public List<MoogleHint> MoogleHints { get; set; }
 
-    public List<string> CompatibleAPVersions { get; set; } = new List<string>() { "0.7.3" };
+    public List<string> CompatibleAPVersions { get; set; } = new List<string>() { "0.7.4" };
 
     public FF12ArchipelagoData()
     {
