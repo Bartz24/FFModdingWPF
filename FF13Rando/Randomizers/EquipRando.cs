@@ -40,12 +40,6 @@ public partial class EquipRando : Randomizer
         items.Copy("key_c_shiva", "cry_stage");
         items.Copy("key_c_shiva", "ap_item");
 
-        for (int i = 1; i <= 13; i++)
-        {
-            items.Copy("key_receiver", "chap_prog_" + i.ToString("00"));
-            items.Copy("key_receiver", "chap_comp_" + i.ToString("00"));
-        }
-
         FileHelpers.ReadCSVFile(@"data\items.csv", row =>
         {
             ItemData i = new(row)
@@ -95,34 +89,12 @@ public partial class EquipRando : Randomizer
 
         items["cry_stage"].sItemNameStringId = newNames[0];
         items["cry_stage"].sHelpStringId = "$mb_000_00eh";
-        newNames.RemoveAt(0);
         textRando.mainSysUS[items["cry_stage"].sItemNameStringId] = "Crystarium Expansion{End}{StraightLine}Crystarium Expansions{End}{Article}a{End}";
 
         items["ap_item"].sItemNameStringId = "$ap_item";
         items["ap_item"].sHelpStringId = "$ap_itemh";
         textRando.mainSysUS.Add(items["ap_item"].sItemNameStringId, "AP Item{End}{StraightLine}AP Items{End}{Article}an");
         textRando.mainSysUS.Add(items["ap_item"].sHelpStringId, "Archipelago Manual Item");
-
-        string chapterProgress = newNames[0];
-        newNames.RemoveAt(0);
-        textRando.mainSysUS[chapterProgress] = "Used for tracking in the rando to determine current progress in each chapter.";
-        string chapterComplete = newNames[0];
-        newNames.RemoveAt(0);
-        textRando.mainSysUS[chapterComplete] = "Used for tracking in the rando to determine completed chapters.";
-        for (int i = 1; i <= 13; i++)
-        {
-            items["chap_prog_" + i.ToString("00")].sItemNameStringId = newNames[0];
-            newNames.RemoveAt(0);
-            items["chap_prog_" + i.ToString("00")].sHelpStringId = chapterProgress;
-            string singular = "Chapter " + i + " Progress";
-            textRando.mainSysUS[items["chap_prog_" + i.ToString("00")].sItemNameStringId] = singular + "{End}{StraightLine}" + singular + "s" + "{End}{Article}a";
-
-            items["chap_comp_" + i.ToString("00")].sItemNameStringId = newNames[0];
-            newNames.RemoveAt(0);
-            items["chap_comp_" + i.ToString("00")].sHelpStringId = chapterComplete;
-            string singularComp = "Chapter " + i + " Completed";
-            textRando.mainSysUS[items["chap_comp_" + i.ToString("00")].sItemNameStringId] = singularComp + "{End}{StraightLine}" + singularComp + "s" + "{End}{Article}a";
-        }
 
         RandomizeEquipmentPassivesAndStats();
     }

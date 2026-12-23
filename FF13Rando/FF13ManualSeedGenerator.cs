@@ -71,6 +71,7 @@ public class FF13ManualSeedGenerator : SeedGenerator
         {
             new EquipRando(this),
             new ManualTreasureRando(this),
+            new EventFlagsRando(this),
             new ManualCrystariumRando(this),
             new ShopRando(this),
             new BattleRando(this),

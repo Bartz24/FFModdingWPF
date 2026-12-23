@@ -80,6 +80,7 @@ public class FF13SeedGenerator : SeedGenerator
         {
             new EquipRando(this),
             new TreasureRando(this),
+            new EventFlagsRando(this),
             new CrystariumRando(this),
             new ShopRando(this),
             new BattleRando(this),
