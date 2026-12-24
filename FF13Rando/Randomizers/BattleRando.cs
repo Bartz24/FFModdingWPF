@@ -8,6 +8,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using System.Threading.Tasks;
 using File = System.IO.File;
 
@@ -183,6 +184,8 @@ public partial class BattleRando : Randomizer
     public override void Randomize()
     {
         RandoUI.SetUIProgressIndeterminate("Randomizing Battle Data...");
+        MoveLindblumChapterSelector();
+
         if (FF13Flags.Enemies.EnemiesFlag.FlagEnabled)
         {
             FF13Flags.Enemies.EnemiesFlag.SetRand();
@@ -238,6 +241,13 @@ public partial class BattleRando : Randomizer
             });
             c.SetCharaSpecs(charaSpecs);
         });
+    }
+
+    private void MoveLindblumChapterSelector()
+    {
+        // I forget his name :)
+        Vector3 acrossFromSavePoint = new(-1924.46f, 0.0f, -3.5f);
+        lybs["scene00003"].MoveInstanceGroup("en_npc_0006", acrossFromSavePoint, "pm_fld_0204", "bx_atcn_0057", "bx_tr_0057");
     }
 
     private Dictionary<string, Dictionary<string, string>> ReplaceLYBEnemies()
