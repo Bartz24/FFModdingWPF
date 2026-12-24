@@ -19,15 +19,11 @@ public class EnemyDropData : FF13ItemLocation, IDataStoreItemProvider<DataStoreB
     public override List<string> Traits { get; set; }
     [RowIndex(3)]
     public override List<string> Areas { get; set; }
-    public override List<string> Characters { get; set; }
     [RowIndex(6)]
     public List<string> LinkedIDs { get; set; }
-    [RowIndex(7)]
-    public override int BaseDifficulty { get; set; }
 
     public EnemyDropData(SeedGenerator generator, string[] row) : base(generator, row)
     {
-        Characters = FF13RandoHelpers.ParseReqCharas(row[8]);
     }
 
     public override void SetItem(string newItem, int newCount)

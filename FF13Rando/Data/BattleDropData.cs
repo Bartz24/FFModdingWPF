@@ -17,13 +17,9 @@ public class BattleDropData : FF13ItemLocation, IDataStoreItemProvider<DataStore
     public override List<string> Traits { get; set; }
     [RowIndex(2)]
     public override List<string> Areas { get; set; }
-    public override List<string> Characters { get; set; }
-    [RowIndex(5)]
-    public override int BaseDifficulty { get; set; }
 
     public BattleDropData(SeedGenerator generator, string[] row) : base(generator, row)
     {
-        Characters = FF13RandoHelpers.ParseReqCharas(row[6]);
     }
 
     public override void SetItem(string newItem, int newCount)

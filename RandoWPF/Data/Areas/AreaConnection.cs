@@ -17,7 +17,6 @@ public class AreaConnection : CSVDataRow
     public ItemReq Requirements { get; set; }
     [RowIndex(4)]
     public List<string> Traits { get; set; }
-    [RowIndex(5)]
     public int BaseDifficulty { get; set; }
 
     public AreaConnection(SeedGenerator generator, string name, string fromAreaName, string toAreaName, ItemReq requirements, List<string> traits, int baseDifficulty) : base()
@@ -34,6 +33,10 @@ public class AreaConnection : CSVDataRow
     public AreaConnection(SeedGenerator generator, string[] row) : base(row)
     {
         Generator = generator;
+        if (row.Length > 5)
+        {
+            BaseDifficulty = string.IsNullOrEmpty(row[5]) ? CSV_INVALID_VALUE : int.Parse(row[5]);
+        }
     }
 
     public virtual AreaConnection CreateReverse()

@@ -1,12 +1,10 @@
 ﻿using Bartz24.RandoWPF;
-using System.Collections.Generic;
 
 namespace FF13Rando;
 
 public abstract class FF13ItemLocation : ItemLocation
 {
     private (string Item, int Amount)? sourceItem;
-    public abstract List<string> Characters { get; set; }
 
     public FF13ItemLocation(SeedGenerator generator, string[] row) : base(generator, row)
     {
@@ -21,13 +19,6 @@ public abstract class FF13ItemLocation : ItemLocation
     public override (string Item, int Amount)? GetItem(bool orig) => orig && sourceItem.HasValue ? sourceItem : GetStoredItem(orig);
 
     protected abstract (string Item, int Amount)? GetStoredItem(bool orig);
-
-    public override List<ItemLocationReqComponent> GetComponents()
-    {
-        List<ItemLocationReqComponent> components = base.GetComponents();
-        components.Add(new CrystariumReqComponent(this));
-        return components;
-    }
 
     public override bool CanReplace(ItemLocation location)
     {

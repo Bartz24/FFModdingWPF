@@ -387,7 +387,7 @@ public partial class TreasureRando : Randomizer
         Dictionary<string, HTMLPage> pages = base.GetDocumentation();
         HTMLPage page = new("Item Locations", "template/documentation.html");
 
-        page.HTMLElements.Add(new Table("Item Locations", (new string[] { "Name", "New Contents", "Difficulty" }).ToList(), (new int[] { 45, 45, 10 }).ToList(), ItemLocations.Values.Select(t =>
+        page.HTMLElements.Add(new Table("Item Locations", (new string[] { "Name", "New Contents" }).ToList(), (new int[] { 50, 50 }).ToList(), ItemLocations.Values.Select(t =>
         {
             string itemID = ItemLocations[t.ID].GetItem(false).Value.Item1;
             string name = GetItemName(itemID);
@@ -406,7 +406,7 @@ public partial class TreasureRando : Randomizer
                 nameCell.Elements.Add(new IconTooltip("common/images/lock_white_48dp.svg", "Requires: " + reqsDisplay).ToString());
             }
 
-            return (new object[] { nameCell, $"{name} x {ItemLocations[t.ID].GetItem(false).Value.Item2}", t.BaseDifficulty.ToString() }).ToList();
+            return (new object[] { nameCell, $"{name} x {ItemLocations[t.ID].GetItem(false).Value.Item2}" }).ToList();
         }).ToList(), "itemlocations"));
 
         pages.Add("item_locations", page);

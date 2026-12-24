@@ -11,6 +11,36 @@ public class FF13CombatRequirementTests
     private static readonly string DataDirectory = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../FF13Rando/bin/data"));
 
     [TestMethod]
+    public void LocationsUseExplicitRequirementsWithoutRoleOrStageThresholds()
+    {
+        using FF13SeedGenerator generator = new();
+        List<EnemyDropData> drops = new();
+        FileHelpers.ReadCSVFile(Path.Combine(DataDirectory, "enemydrops.csv"), row => drops.Add(new(generator, row)), FileHelpers.CSVFileHeader.HasHeader);
+        EnemyDropData dahaka = drops.Single(drop => drop.ID == "m210");
+        CollectionAssert.AreEqual(new[] { "m210_f", "m210_i", "m210_x1", "m210_z" }, dahaka.LinkedIDs);
+
+        ProgressionState state = new();
+        state.AreasAccessible.Add("Taejin's Tower");
+        Assert.IsTrue(dahaka.AreItemReqsMet(state));
+
+        TreasureData treasure = new(generator, ["chest", "Test chest", "Taejin's Tower", "I(key_field_00)", ""]);
+        Assert.IsFalse(treasure.AreItemReqsMet(state));
+        state.ItemsAvailable["key_field_00"] = 1;
+        Assert.IsTrue(treasure.AreItemReqsMet(state));
+    }
+
+    [TestMethod]
+    public void AreaConnectionsAcceptBothCsvLayouts()
+    {
+        using FF13SeedGenerator generator = new();
+        AreaConnection connection = new(generator, ["Path", "Start", "End", "", "BothWays"]);
+        AreaConnection ratedConnection = new(generator, ["Path", "Start", "End", "", "BothWays", "7"]);
+        Assert.AreEqual(0, connection.BaseDifficulty);
+        Assert.IsTrue(connection.Traits.Contains("BothWays"));
+        Assert.AreEqual(7, ratedConnection.CreateReverse().BaseDifficulty);
+    }
+
+    [TestMethod]
     public void BetaBehemothRequiresHealthAndRenewableHealing()
     {
         using FF13SeedGenerator generator = CreateGenerator();

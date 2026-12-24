@@ -137,10 +137,6 @@
           "ID": "KeyDepth"
         },
         {
-          "Value": 0,
-          "ID": "DiffScale"
-        },
-        {
           "Value": 3,
           "ID": "JunkRange"
         },

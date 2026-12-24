@@ -20,7 +20,6 @@ public class FF13ProgressionItemPlacer : ProgressionItemPlacer<FF13ItemLocation>
             return false;
         }
 
-        // A second recruit can raise the role requirement. Verify simultaneous pickups before writing the seed.
         ProgressionState state = new();
         HashSet<FF13ItemLocation> remaining = FinalPlacement.Keys.ToHashSet();
         while (remaining.Count > 0)

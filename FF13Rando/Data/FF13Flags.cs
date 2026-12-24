@@ -202,7 +202,7 @@ public class FF13Flags
         public static Flag Treasures, ShuffleRoles, ShuffleShops, StartingEquip, ShopContents;
         public static ToggleFlagProperty KeyRoles, KeyInitRoles, KeyStages, KeyEidolith, KeyShops, KeyReins, KeyPlaceTreasure, KeyPlaceMissions, ReplaceAny, AnyShop, ShopContentOrder;
         public static ComboBoxFlagProperty KeyDepth;
-        public static NumberFlagProperty DifficultyScaling, ReplaceRank;
+        public static NumberFlagProperty ReplaceRank;
 
         internal static void Init()
         {
@@ -273,26 +273,10 @@ public class FF13Flags
 
             KeyDepth = new ComboBoxFlagProperty("Normal")
             {
-                Text = "Item Difficulty Depth",
+                Text = "Key Item Placement Depth",
                 ID = "KeyDepth",
-                Description = "Key items will be more likely to appear in more difficult locations.\n\n" +
-                "Depths:\n" +
-                "    Normal - Each location is equally likely.\n" +
-                "    Hard - Each level of depth/difficulty increases likelihood of that location by 1.10x.\n" +
-                "    Hard+ - Each level of depth/difficulty increases likelihood of that location by 1.20x.\n" +
-                "    Hard++ - Each level of depth/difficulty increases likelihood of that location by 1.50x.\n" +
-                "    Hard+++ - Each level of depth/difficulty increases likelihood of that location by 2.00x.",
+                Description = "Higher settings limit how many groups of newly accessible locations the placer considers at a time.",
                 Values = new string[] { "Normal", "Hard", "Hard+", "Hard++", "Hard+++" }.ToList()
-            }.Register(Treasures);
-
-            DifficultyScaling = new NumberFlagProperty(0)
-            {
-                Text = "Difficulty Handicap",
-                ID = "DiffScale",
-                Description = "Item locations will be given a handicap to their difficulty to decrease the number of required roles and crystarium expansions used in logic. The higher the handicap, the less important key items will be forced to appear in easier locations.",
-                ValueText = "+",
-                MinValue = 0,
-                MaxValue = 5
             }.Register(Treasures);
 
             ReplaceRank = new NumberFlagProperty(0)
