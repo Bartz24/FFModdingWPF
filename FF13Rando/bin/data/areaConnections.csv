@@ -1,21 +1,30 @@
 ﻿Name,From,To,Requirements,Traits,Base Difficulty
 Chapter 1,Initial,Hanging Edge,,,0
-Chapter 2,Hanging Edge,Pulse Vestige,,,0
-Chapter 3,Pulse Vestige,Lake Bresha,,,0
-Chapter 4,Lake Bresha,Vile Peaks,,,0
-Chapter 5,Vile Peaks,Gapra Whitewood,,,0
-Chapter 6,Gapra Whitewood,Sunleth Waterscape,,,0
-Chapter 7,Sunleth Waterscape,Palumpolum,,,0
-Chapter 8,Palumpolum,Nautilus,,,0
-Chapter 9,Nautilus,Palamecia,,,0
-Chapter 10,Palamecia,Fifth Ark,,,0
-Chapter 11,Fifth Ark,Vallis Media,,,0
-Archylte Steppe,Vallis Media,Archylte Steppe,,,0
+Beta Behemoth,Hanging Edge,Hanging Edge after Beta Behemoth,AND(HP(250|1)|OR(SHOP(it_potion)|ABILITY(mw000_00|1)|ABILITY(mw020_00|1))),,0
+Chapter 2,Initial,Pulse Vestige,,,0
+Chapter 3,Initial,Lake Bresha,,,0
+Shiva,Lake Bresha,Lake Bresha after Shiva,I(key_chr_sno),,0
+Chapter 4,Initial,Vile Peaks,,,0
+Odin,Vile Peaks,Vile Peaks after Odin,I(key_chr_lig),,0
+Chapter 5,Initial,Gapra Whitewood,,,0
+Chapter 6,Initial,Sunleth Waterscape,,,0
+Chapter 7,Initial,Palumpolum,,,0
+Snow and Shiva,Palumpolum,Palumpolum after Snow and Shiva,AND(I(key_chr_sno)|I(key_c_shiva)),,0
+Chapter 8,Initial,Nautilus,,,0
+Brynhildr,Nautilus,Nautilus after Brynhildr,I(key_chr_saz),,0
+Chapter 9,Initial,Palamecia,,,0
+Chapter 10,Initial,Fifth Ark,,,0
+Bahamut,Fifth Ark,Fifth Ark after Bahamut,I(key_chr_fan),,0
+Chapter 11,Initial,Vallis Media,,,0
+Alexander,Vallis Media,Vallis Media after Alexander,I(key_chr_hop),,0
+Archylte Steppe,Vallis Media after Alexander,Archylte Steppe,,,0
 Mah'habara,Archylte Steppe,Mah'habara,,,0
-Sulyya Springs,Mah'habara,Sulyya Springs,,,0
+Hecatoncheir,Mah'habara,Mah'habara after Hecatoncheir,I(key_chr_van),,0
+Sulyya Springs,Mah'habara after Hecatoncheir,Sulyya Springs,,,0
 Taejin's Tower,Sulyya Springs,Taejin's Tower,,,0
 Oerba,Taejin's Tower,Oerba,,,0
 Yaschas Massif,Archylte Steppe,Yaschas Massif,,,0
 Faultwarrens,Archylte Steppe,Faultwarrens,,,0
-Chapter 12,Oerba,Eden,,,0
-Chapter 13,Eden,Orphan's Cradle,,,0
+Chapter 12,Initial,Eden,,,0
+Anavatapta Warmech,Eden,Eden after Anavatapta Warmech,AND(I(key_chr_lig)|I(key_c_odin)),,0
+Chapter 13,Initial,Orphan's Cradle,,,0

@@ -34,7 +34,7 @@ public class BattleDropData : FF13ItemLocation, IDataStoreItemProvider<DataStore
         s.u8NumDrop100 = (byte)newCount;
     }
 
-    public override (string, int)? GetItem(bool orig)
+    protected override (string Item, int Amount)? GetStoredItem(bool orig)
     {
         DataStoreBtScene s = GetItemData(orig);
         return (s.sDrop100Id, s.u8NumDrop100);

@@ -60,7 +60,7 @@ public class EnemyDropData : FF13ItemLocation, IDataStoreItemProvider<DataStoreB
         });
     }
 
-    public override (string, int)? GetItem(bool orig)
+    protected override (string Item, int Amount)? GetStoredItem(bool orig)
     {
         DataStoreBtCharaSpec s = GetItemData(orig);
         return (Index == 0 ? s.sDropItem0 : s.sDropItem1, s.u8NumDrop);

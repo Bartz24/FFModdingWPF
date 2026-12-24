@@ -1,4 +1,5 @@
 ﻿ID,Name,Location,Required Items,Traits,Difficulty,Characters
+z_ini_party,Starting character,Initial,,Same|Party|Starter,1,
 z_ran_lig_com,Lightning Commando Role,Initial,,Same,1,
 z_ran_lig_rav,Lightning Ravager Role,Initial,,,1,
 z_ran_fan_com,Fang Commando Role,Initial,,Same,1,
@@ -22,28 +23,28 @@ z_ini_sno_wea,Snow's Starting Weapon,Initial,,Same,1,
 z_ini_potion,Starting Item,Initial,,,1,
 z_ini_gil,Starting Gil,Initial,,,1,
 z_ini_shop,Starting Shop,Initial,,,1,
-tre_hang_001,Aerorail Trussway 13-E,Hanging Edge,,,1,lz
+tre_hang_001,Aerorail Trussway 13-E,Hanging Edge,,Party,1,lz
 tre_hang_002,Aerorail Trussway 12-E,Hanging Edge,,,1,lz
 tre_hang_003,Aerorail Trussway 12-E,Hanging Edge,,,1,lz
-tre_hang_004,Aerorail Trussway 11-E,Hanging Edge,,,1,lz
+tre_hang_004,Aerorail Trussway 11-E,Hanging Edge,,Party,1,lz
 tre_hang_005,Aerorail Trussway 5-W,Hanging Edge,,,1,s
 tre_hang_006,Aerorail Trussway 6-W,Hanging Edge,,,1,s
-tre_hang_007,Aerorail Trussway 3-N,Hanging Edge,,,1,s
-tre_hang_008,Aerorail Trussway 3-N,Hanging Edge,,,1,s
+tre_hang_007,Aerorail Trussway 3-N,Hanging Edge after Beta Behemoth,,,1,s
+tre_hang_008,Aerorail Trussway 3-N,Hanging Edge after Beta Behemoth,,,1,s
 tre_hgin_014,Sacrarium,Pulse Vestige,,,1,vh
-tre_hgin_001,Sacrarium,Pulse Vestige,,,1,vh
+tre_hgin_001,Sacrarium,Pulse Vestige,,Party,1,vh
 tre_hgin_012,Sacrarium,Pulse Vestige,,,1,vh
 tre_hgin_002,Sacrarium,Pulse Vestige,,,1,vh
 tre_hgin_011,House of Stairs,Pulse Vestige,,,1,s
 tre_hgin_005,House of Stairs,Pulse Vestige,,,1,s
-tre_hgin_006,Ambulatory,Pulse Vestige,,,1,lz
+tre_hgin_006,Ambulatory,Pulse Vestige,,Party,1,lz
 tre_hgin_003,Ambulatory,Pulse Vestige,,,1,lz
 tre_hgin_007,Ambulatory,Pulse Vestige,,,1,lz
 tre_hgin_008,Oblatorium,Pulse Vestige,,,1,vh
 tre_hgin_010,Anima's Throne,Pulse Vestige,,,1,lsz
 z_shp_03_06,Chapter 3 Shop Expansion,Lake Bresha,,,2,lsvzh
 tre_hgcr_001,The Waters Stilled,Lake Bresha,,,1,lsvzh
-tre_hgcr_002,The Waters Stilled,Lake Bresha,,,1,lsvzh
+tre_hgcr_002,The Waters Stilled,Lake Bresha,,Party,1,lsvzh
 tre_hgcr_004,The Waters Stilled,Lake Bresha,,,1,lsvzh
 tre_hgcr_005,Amid Timebound Waves,Lake Bresha,,,1,lsvzh
 tre_hgcr_006,Amid Timebound Waves,Lake Bresha,,,1,lsvzh
@@ -97,14 +98,14 @@ tre_vpek_028,Scavenger's Trail Minigame 35+,Vile Peaks,,Missable,3,lh
 tre_vpek_029,Scavenger's Trail Minigame 0-24,Vile Peaks,,Missable,3,lh
 tre_vpek_030,Scavenger's Trail Minigame 25-39,Vile Peaks,,Missable,3,lh
 tre_vpek_031,Scavenger's Trail Minigame 40+,Vile Peaks,,Missable,3,lh
-tre_vpek_020,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_016,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_009,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_017,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_021,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_014,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_015,Scrap Processing,Vile Peaks,,,3,vz
-tre_vpek_018,Scrap Processing,Vile Peaks,,,3,vz
+tre_vpek_020,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_016,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_009,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_017,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_021,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_014,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_015,Scrap Processing,Vile Peaks after Odin,,,3,vz
+tre_vpek_018,Scrap Processing,Vile Peaks after Odin,,,3,vz
 z_shp_05_00,Chapter 5 Shop Expansion,Gapra Whitewood,,,1,lh
 z_shp_05_06,Chapter 5 Shop Expansion,Gapra Whitewood,,,1,lh
 tre_gapr_001,Canopy Wardwalks,Gapra Whitewood,,,3,lh
@@ -140,26 +141,26 @@ tre_pmpm_012,Nutriculture Complex,Palumpolum,,,5,lh
 tre_pmpm_023,Nutriculture Complex,Palumpolum,,,5,lh
 tre_pmpm_024,Nutriculture Complex,Palumpolum,,,5,lh
 tre_pmpm_004,Nutriculture Complex,Palumpolum,,,5,lh
-tre_pmpm_006,Pedestrian Terraces,Palumpolum,,,6,sh
-tre_pmpm_008,Pedestrian Terraces,Palumpolum,,,6,sh
-tre_pmpm_013,Pedestrian Terraces,Palumpolum,,,6,sh
-tre_pmpm_010,Western Promenade,Palumpolum,,,6,sh
-tre_pmpm_026,Western Promenade,Palumpolum,,,6,sh
-tre_pmpm_019,Western Promenade,Palumpolum,,,6,sh
-tre_pmpm_020,Western Promenade,Palumpolum,,,6,sh
-tre_pmpm_014,Central Arcade,Palumpolum,,,6,lf
-tre_pmpm_025,Central Arcade,Palumpolum,,,6,lf
-tre_pmpm_016,Rivera Towers,Palumpolum,,,6,sh
-tre_pmpm_017,Rivera Towers,Palumpolum,,,6,sh
-tre_pmpm_009,Rivera Towers,Palumpolum,,,6,sh
-tre_pmpm_011,Rivera Towers,Palumpolum,,,6,sh
-tre_pmpm_018,Rivera Towers,Palumpolum,,,6,sh
-tre_pmpm_022,Felix Heights,Palumpolum,,,6,lf
-tre_pmpm_021,Felix Heights,Palumpolum,,,6,lf
-tre_pmpm_007,The Estheim Residence,Palumpolum,,,6,lfh
-tre_pmpm_028,The Estheim Residence,Palumpolum,,,6,lfh
-tre_pmpm_027,The Estheim Residence,Palumpolum,,,6,lfh
-z_ran_stg_07,Chapter 7 Crystarium Expansion,Palumpolum,,,7,lfh
+tre_pmpm_006,Pedestrian Terraces,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_008,Pedestrian Terraces,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_013,Pedestrian Terraces,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_010,Western Promenade,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_026,Western Promenade,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_019,Western Promenade,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_020,Western Promenade,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_014,Central Arcade,Palumpolum after Snow and Shiva,,,6,lf
+tre_pmpm_025,Central Arcade,Palumpolum after Snow and Shiva,,,6,lf
+tre_pmpm_016,Rivera Towers,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_017,Rivera Towers,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_009,Rivera Towers,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_011,Rivera Towers,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_018,Rivera Towers,Palumpolum after Snow and Shiva,,,6,sh
+tre_pmpm_022,Felix Heights,Palumpolum after Snow and Shiva,,,6,lf
+tre_pmpm_021,Felix Heights,Palumpolum after Snow and Shiva,,,6,lf
+tre_pmpm_007,The Estheim Residence,Palumpolum after Snow and Shiva,,,6,lfh
+tre_pmpm_028,The Estheim Residence,Palumpolum after Snow and Shiva,,,6,lfh
+tre_pmpm_027,The Estheim Residence,Palumpolum after Snow and Shiva,,,6,lfh
+z_ran_stg_07,Chapter 7 Crystarium Expansion,Palumpolum after Snow and Shiva,,,7,lfh
 z_shp_08_07,Chapter 8 Shop Expansion,Nautilus,,,1,vz
 z_shp_08_10,Chapter 8 Shop Expansion,Nautilus,,,1,vz
 tre_nati_005,Park Square,Nautilus,,,1,vz
@@ -246,7 +247,7 @@ z_shp_11_08,Chapter 11 Shop Expansion,Vallis Media,,,9,lsvfz
 z_shp_11_10,Chapter 11 Shop Expansion,Vallis Media,,,9,lsvfz
 z_shp_11_11,Chapter 11 Shop Expansion,Vallis Media,,,9,lsvfz
 tre_gpcg_001,Fingers of Stone,Vallis Media,,,9,lsvfz
-tre_gpcg_002,Atzilut's Tears,Vallis Media,,,9,
+tre_gpcg_002,Atzilut's Tears,Vallis Media after Alexander,,,9,
 tre_gpda_001,Central Expanse,Archylte Steppe,,,10,
 tre_gpda_005,Central Expanse,Archylte Steppe,,,10,
 tre_gpda_006,Central Expanse,Archylte Steppe,,,10,
@@ -287,18 +288,18 @@ tre_gpyu_002,The Earthworks,Mah'habara,,,10,
 tre_gpyu_003,The Earthworks,Mah'habara,,,10,
 tre_gpyu_011,Twilit Cavern,Mah'habara,,,10,
 tre_gpyu_004,Twilit Cavern,Mah'habara,,,10,
-tre_gpyu_005,Dusktide Grotto,Mah'habara,,,10,
-tre_gpyu_012,Dusktide Grotto,Mah'habara,,,10,
-tre_gpyu_006,Dusktide Grotto,Mah'habara,,,10,
-tre_gpyu_007,Dusktide Grotto,Mah'habara,,,10,
-tre_gpyu_015,An Asylum from Light,Mah'habara,,,10,
-tre_gpyu_014,An Asylum from Light,Mah'habara,,,10,
-tre_gpyu_008,An Asylum from Light,Mah'habara,,,10,
-tre_gpyu_009,An Asylum from Light,Mah'habara,,,10,
-tre_gpyu_013,An Asylum from Light,Mah'habara,,,10,
-tre_gpyu_010,Abandoned Dig,Mah'habara,,,10,
-tre_gpyu_018,Abandoned Dig,Mah'habara,,,10,
-tre_gpyu_017,Abandoned Dig,Mah'habara,,,10,
+tre_gpyu_005,Dusktide Grotto,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_012,Dusktide Grotto,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_006,Dusktide Grotto,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_007,Dusktide Grotto,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_015,An Asylum from Light,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_014,An Asylum from Light,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_008,An Asylum from Light,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_009,An Asylum from Light,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_013,An Asylum from Light,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_010,Abandoned Dig,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_018,Abandoned Dig,Mah'habara after Hecatoncheir,,,10,
+tre_gpyu_017,Abandoned Dig,Mah'habara after Hecatoncheir,,,10,
 tre_gptk_001,Subterranean Lake,Sulyya Springs,,,10,
 tre_gptk_002,Subterranean Lake,Sulyya Springs,,,10,
 tre_gptk_010,Subterranean Lake,Sulyya Springs,,,10,
@@ -357,27 +358,27 @@ tre_gpoc_004,Via Solis,Faultwarrens,,,13,
 tre_gpoc_009,The Gaian Path,Faultwarrens,,,13,
 tre_gpoc_006,The Sylphid Path,Faultwarrens,,,13,
 tre_gpoc_007,The Nereid Path,Faultwarrens,,,13,
-z_shp_12_03,Chapter 12 Shop Expansion,Eden,,,11,
-z_shp_12_06,Chapter 12 Shop Expansion,Eden,,,11,
-tre_eden_001,Grand Prix Circuit,Eden,,,11,
-tre_eden_002,Grand Prix Circuit,Eden,,,11,
-tre_eden_003,Expressway,Eden,,,11,
-tre_eden_004,Expressway,Eden,,,11,
-tre_eden_005,Ramuh Interchange,Eden,,,12,
-tre_eden_006,Ramuh Interchange,Eden,,,12,
-tre_eden_007,Ramuh Interchange,Eden,,,12,
-tre_eden_008,Siren Park,Eden,,,12,
-tre_eden_010,Siren Park,Eden,,,12,
-tre_eden_011,Siren Park,Eden,,,12,
-tre_eden_009,Siren Park,Eden,,,12,
-tre_eden_012,Leviathan Plaza,Eden,,,12,
-tre_eden_018,Leviathan Plaza,Eden,,,12,
-tre_eden_017,Leviathan Plaza,Eden,,,12,
-tre_eden_013,Leviathan Plaza,Eden,,,12,
-tre_eden_014,Leviathan Plaza,Eden,,,12,
-tre_eden_015,Edenhall Grand Foyer,Eden,,,12,
-tre_eden_016,Edenhall,Eden,,,12,
-tre_eden_019,Edenhall,Eden,,,12,
+z_shp_12_03,Chapter 12 Shop Expansion,Eden after Anavatapta Warmech,,,11,
+z_shp_12_06,Chapter 12 Shop Expansion,Eden after Anavatapta Warmech,,,11,
+tre_eden_001,Grand Prix Circuit,Eden after Anavatapta Warmech,,,11,
+tre_eden_002,Grand Prix Circuit,Eden after Anavatapta Warmech,,,11,
+tre_eden_003,Expressway,Eden after Anavatapta Warmech,,,11,
+tre_eden_004,Expressway,Eden after Anavatapta Warmech,,,11,
+tre_eden_005,Ramuh Interchange,Eden after Anavatapta Warmech,,,12,
+tre_eden_006,Ramuh Interchange,Eden after Anavatapta Warmech,,,12,
+tre_eden_007,Ramuh Interchange,Eden after Anavatapta Warmech,,,12,
+tre_eden_008,Siren Park,Eden after Anavatapta Warmech,,,12,
+tre_eden_010,Siren Park,Eden after Anavatapta Warmech,,,12,
+tre_eden_011,Siren Park,Eden after Anavatapta Warmech,,,12,
+tre_eden_009,Siren Park,Eden after Anavatapta Warmech,,,12,
+tre_eden_012,Leviathan Plaza,Eden after Anavatapta Warmech,,,12,
+tre_eden_018,Leviathan Plaza,Eden after Anavatapta Warmech,,,12,
+tre_eden_017,Leviathan Plaza,Eden after Anavatapta Warmech,,,12,
+tre_eden_013,Leviathan Plaza,Eden after Anavatapta Warmech,,,12,
+tre_eden_014,Leviathan Plaza,Eden after Anavatapta Warmech,,,12,
+tre_eden_015,Edenhall Grand Foyer,Eden after Anavatapta Warmech,,,12,
+tre_eden_016,Edenhall,Eden after Anavatapta Warmech,,,12,
+tre_eden_019,Edenhall,Eden after Anavatapta Warmech,,,12,
 z_shp_13_03,Chapter 13 Shop Expansion,Orphan's Cradle,,,1,
 tre_lasd_001,The Tesseracts 1st Section,Orphan's Cradle,,,12,
 tre_lasd_002,The Tesseracts 1st Section,Orphan's Cradle,,,12,
@@ -418,8 +419,8 @@ tre_ms_t002_01,Mission 6: Munchkin Maestro,Yaschas Massif,,Mission,10,
 tre_ms_t002_02,Mission 6: Munchkin Maestro Repeat,Yaschas Massif,,Mission|Missable,10,
 tre_ms_k001_01,Mission 7: Bituitus,Yaschas Massif,,Mission,11,
 tre_ms_k001_02,Mission 7: Bituitus Repeat,Yaschas Massif,,Mission|Missable,11,
-tre_ms_t003_01,Mission 8: Rakshasa,Vallis Media,,Mission,10,
-tre_ms_t003_02,Mission 8: Rakshasa Repeat,Vallis Media,,Mission|Missable,10,
+tre_ms_t003_01,Mission 8: Rakshasa,Vallis Media after Alexander,,Mission,10,
+tre_ms_t003_02,Mission 8: Rakshasa Repeat,Vallis Media after Alexander,,Mission|Missable,10,
 tre_ms_t004_01,Mission 9: Kaiser Behemoth,Archylte Steppe,,Mission,10,
 tre_ms_t004_02,Mission 9: Kaiser Behemoth Repeat,Archylte Steppe,,Mission|Missable,10,
 tre_ms_n005_01,Mission 10: Ambling Bellows,Archylte Steppe,,Mission,10,
@@ -462,8 +463,8 @@ tre_ms_t009_01,Mission 28: Ceratosaur,Oerba,,Mission,11,
 tre_ms_t009_02,Mission 28: Ceratosaur Repeat,Oerba,,Mission|Missable,11,
 tre_ms_n015_01,Mission 29: Juggernaut,Taejin's Tower,,Mission,12,
 tre_ms_n015_02,Mission 29: Juggernaut Repeat,Taejin's Tower,,Mission|Missable,12,
-tre_ms_k003_01,Mission 30: Syphax,Mah'habara,I(key_field_00),Mission,12,
-tre_ms_k003_02,Mission 30: Syphax Repeat,Mah'habara,I(key_field_00),Mission|Missable,12,
+tre_ms_k003_01,Mission 30: Syphax,Mah'habara after Hecatoncheir,I(key_field_00),Mission,12,
+tre_ms_k003_02,Mission 30: Syphax Repeat,Mah'habara after Hecatoncheir,I(key_field_00),Mission|Missable,12,
 tre_ms_t010_01,Mission 31: Pulsework Champion,Archylte Steppe,I(key_field_00),Mission,11,
 tre_ms_t010_02,Mission 31: Pulsework Champion Repeat,Archylte Steppe,I(key_field_00),Mission|Missable,11,
 tre_ms_n014_01,Mission 32: Amam,Archylte Steppe,,Mission,11,
@@ -516,10 +517,10 @@ tre_ms_n018_01,Mission 55: Neochu,Archylte Steppe,I(key_field_00),Mission,13,
 tre_ms_n018_02,Mission 55: Neochu Repeat,Archylte Steppe,I(key_field_00),Mission|Missable,13,
 tre_ms_n037_01,Mission 56: Ugallu,Yaschas Massif,,Mission,13,
 tre_ms_n037_02,Mission 56: Ugallu Repeat,Yaschas Massif,,Mission|Missable,13,
-tre_ms_n038_01,Mission 57: Sahagin,Vallis Media,,Mission,13,
-tre_ms_n038_02,Mission 57: Sahagin Repeat,Vallis Media,,Mission|Missable,13,
-tre_ms_n039_01,Mission 58: Humbaba,Mah'habara,,Mission,13,
-tre_ms_n039_02,Mission 58: Humbaba Repeat,Mah'habara,,Mission|Missable,13,
+tre_ms_n038_01,Mission 57: Sahagin,Vallis Media after Alexander,,Mission,13,
+tre_ms_n038_02,Mission 57: Sahagin Repeat,Vallis Media after Alexander,,Mission|Missable,13,
+tre_ms_n039_01,Mission 58: Humbaba,Mah'habara after Hecatoncheir,,Mission,13,
+tre_ms_n039_02,Mission 58: Humbaba Repeat,Mah'habara after Hecatoncheir,,Mission|Missable,13,
 tre_ms_n040_01,Mission 59: Zirnitra,Sulyya Springs,,Mission,13,
 tre_ms_n040_02,Mission 59: Zirnitra Repeat,Sulyya Springs,,Mission|Missable,13,
 tre_ms_n041_01,Mission 60: Gelatitan,Taejin's Tower,,Mission,13,

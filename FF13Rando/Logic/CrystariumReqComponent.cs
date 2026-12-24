@@ -17,8 +17,15 @@ public class CrystariumReqComponent : ItemLocationReqComponent
     public override bool AreItemReqsMet(ProgressionState state)
     {
         int stage = state.ItemsAvailable.GetValueOrDefault("cry_stage", 0) + 1;
-        int roleCount = Location.Characters.Sum(c => state.ItemsAvailable.Count(i => i.Key.StartsWith($"rol_{c}_") && i.Value > 0));
-        int partySize = Location.Characters.Count;
+        List<int> availableRoles = state.ItemsAvailable
+            .Where(item => item.Value > 0 && item.Key.StartsWith("key_chr_", StringComparison.Ordinal))
+            .Select(item => item.Key["key_chr_".Length..])
+            .Select(member => state.ItemsAvailable.Count(role => role.Value > 0 && role.Key.StartsWith($"rol_{member}_", StringComparison.Ordinal)))
+            .OrderDescending()
+            .Take(3)
+            .ToList();
+        int roleCount = availableRoles.Sum();
+        int partySize = Math.Max(1, availableRoles.Count);
         return Math.Max(0, Location.BaseDifficulty - FF13Flags.Items.DifficultyScaling.Value) switch
         {
             0 or 1 => stage >= 1 && roleCount >= 0 * partySize,

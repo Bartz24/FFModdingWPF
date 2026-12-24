@@ -34,7 +34,7 @@ public class TreasureData : FF13ItemLocation, IDataStoreItemProvider<DataStoreTr
         t.iItemCount = (uint)newCount;
     }
 
-    public override (string, int)? GetItem(bool orig)
+    protected override (string Item, int Amount)? GetStoredItem(bool orig)
     {
         DataStoreTreasurebox t = GetItemData(orig);
         return (t.sItemResourceId, (int)t.iItemCount);

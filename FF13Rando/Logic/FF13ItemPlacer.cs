@@ -46,11 +46,7 @@ public class FF13ItemPlacer : CombinedItemPlacer<FF13ItemLocation, ItemData>
     {
         var possible = PossibleLocations.Except(usedLocations).ToOrderedSet();
 
-        if (placer == ProgressionPlacer)
-        {
-            return GetProgressionLocations(possible);
-        }
-        else if (placer == UsefulPlacer)
+        if (placer == ProgressionPlacer || placer == UsefulPlacer)
         {
             return possible.Where(l => !l.Traits.Contains("Missable")).ToOrderedSet();
         }
@@ -62,25 +58,6 @@ public class FF13ItemPlacer : CombinedItemPlacer<FF13ItemLocation, ItemData>
         {
             throw new Exception("Unknown placer");
         }
-    }
-
-    private OrderedSet<FF13ItemLocation> GetProgressionLocations(OrderedSet<FF13ItemLocation> possible)
-    {
-        TreasureRando treasureRando = Generator.Get<TreasureRando>();
-        return possible.Where(l =>
-        {
-            if (l.Traits.Contains("Missable") || l.Traits.Contains("Same"))
-            {
-                return false;
-            }
-
-            if (treasureRando.IsImportantKeyItem(l.ID))
-            {
-                return true;
-            }
-
-            return l.Traits.Contains("Mission") ? FF13Flags.Items.KeyPlaceMissions.Enabled : FF13Flags.Items.KeyPlaceTreasure.Enabled;
-        }).ToOrderedSet();
     }
 
     protected override OrderedSet<FF13ItemLocation> GetReplacementsForPlacer(OrderedSet<FF13ItemLocation> usedReplacements, ItemPlacer<FF13ItemLocation> placer)
@@ -108,13 +85,10 @@ public class FF13ItemPlacer : CombinedItemPlacer<FF13ItemLocation, ItemData>
     {
         Dictionary<string, double> areaMults = PossibleLocations.SelectMany(t => t.Areas).Distinct().ToDictionary(s => s, _ => RandomNum.NextInt(10, 201) * 0.01d);
 
-        ProgressionPlacer = new(Generator, AreaGraph, GetDifficulty(), areaMults);
+        ProgressionPlacer = new FF13ProgressionItemPlacer(Generator, AreaGraph, GetDifficulty(), areaMults);
         ProgressionPlacer.FixedLocations = GetFixedLocations();
         UsefulPlacer = new(Generator, false);
-        JunkPlacer = new(Generator)
-        {
-            ReservedWeapons = ProgressionPlacer.FixedLocations.Select(l => l.GetItem(true)?.Item).Where(i => i != null && GetItemData().TryGetValue(i, out ItemData data) && data.Category == "Weapon").ToHashSet()
-        };
+        JunkPlacer = new(Generator);
 
         Placers = new() { ProgressionPlacer, UsefulPlacer, JunkPlacer };
     }
@@ -126,7 +100,7 @@ public class FF13ItemPlacer : CombinedItemPlacer<FF13ItemLocation, ItemData>
 
     protected override HashSet<string> GetReorderItemCategories()
     {
-        return new() { "Weapon", "Accessory" };
+        return new() { "Accessory" };
     }
 
     protected override Dictionary<string, ItemData> GetReorderItems()
@@ -134,10 +108,4 @@ public class FF13ItemPlacer : CombinedItemPlacer<FF13ItemLocation, ItemData>
         return Generator.Get<EquipRando>().itemData;
     }
 
-    protected override void ReorderItems()
-    {
-        // Fixed locations hold the starting weapons, which must stay with their character
-        ItemReorderer<FF13ItemLocation, ItemData> itemReorderer = new(Generator, GetReorderItemCategories(), GetReorderItems());
-        itemReorderer.ReorderItems(PossibleLocations.Where(l => !IsFixedLocation(l)).ToOrderedSet(), SphereCalculator);
-    }
 }

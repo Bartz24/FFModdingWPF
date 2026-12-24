@@ -7,6 +7,19 @@ public class ManualTreasureRando : TreasureRando
 {
     public ManualTreasureRando(SeedGenerator randomizers) : base(randomizers) { }
 
+    public override void Load()
+    {
+        base.Load();
+        foreach (FF13ItemLocation location in ItemLocations.Values)
+        {
+            List<string> requirements = location.Requirements.GetPossibleRequirements();
+            if (requirements.RemoveAll(item => item.StartsWith("key_chr_") || item.StartsWith("key_c_")) > 0)
+            {
+                location.Requirements = requirements.Count == 0 ? ItemReq.TRUE : ItemReq.And(requirements.ToArray());
+            }
+        }
+    }
+
     public override void Randomize()
     {
         CrystariumRando crystariumRando = Generator.Get<CrystariumRando>();

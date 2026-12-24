@@ -46,6 +46,14 @@ public partial class EquipRando : Randomizer
             {
                 SortIndex = itemData.Count
             };
+            if (i.Traits.Contains("Party"))
+            {
+                if (Generator is FF13ManualSeedGenerator)
+                {
+                    return;
+                }
+                items.Copy("key_c_shiva", i.ID);
+            }
             itemData.Add(i.ID, i);
         }, FileHelpers.CSVFileHeader.HasHeader);
 
@@ -95,6 +103,15 @@ public partial class EquipRando : Randomizer
         items["ap_item"].sHelpStringId = "$ap_itemh";
         textRando.mainSysUS.Add(items["ap_item"].sItemNameStringId, "AP Item{End}{StraightLine}AP Items{End}{Article}an");
         textRando.mainSysUS.Add(items["ap_item"].sHelpStringId, "Archipelago Manual Item");
+
+        foreach (ItemData member in itemData.Values.Where(item => item.Traits.Contains("Party")))
+        {
+            DataStoreItem item = items[member.ID];
+            item.sItemNameStringId = "$" + member.ID;
+            item.sHelpStringId = "$" + member.ID + "h";
+            textRando.mainSysUS.Add(item.sItemNameStringId, member.Name);
+            textRando.mainSysUS.Add(item.sHelpStringId, $"{member.Name} joins the party.");
+        }
 
         RandomizeEquipmentPassivesAndStats();
     }
