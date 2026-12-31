@@ -12,6 +12,6 @@ btsc08012,Brynhildr Drop,Nautilus,AND(I(Chapter 8 Fights)|I(Defeat Brynhildr)),E
 btsc10039,Cid Raines Drop,Fifth Ark,AND(I(Chapter 10 Fights)|I(Defeat Cid)),
 btsc10060,Bahamut Drop,Fifth Ark,AND(I(Chapter 10 Fights)|I(Defeat Cid)|I(Defeat Bahamut)),Eidolon
 btsc11100,Alexander Drop,Vallis Media,I(Defeat Alexander),Eidolon
-btsc11412,Hecatoncheir Drop,Mah'habara,I(Defeat Hecatoncheir),Eidolon
+btsc11412,Hecatoncheir Drop,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),Eidolon
 btsc12001,Anavatapta Warmech Drop,Eden,,
 btsc12042,Proudclad 2 Drop,Eden,AND(I(Defeat Proudclad 1)|I(Defeat Proudclad 2)),

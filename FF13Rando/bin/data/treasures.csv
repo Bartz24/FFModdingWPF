@@ -288,19 +288,19 @@ z_shp_11_12b,Chapter 11 Mah'habara Shop Expansion,Mah'habara,,
 tre_gpyu_002,The Earthworks,Mah'habara,,
 tre_gpyu_003,The Earthworks,Mah'habara,,
 tre_gpyu_011,Twilit Cavern,Mah'habara,,
-tre_gpyu_004,Twilit Cavern,Mah'habara,I(Defeat Hecatoncheir),
-tre_gpyu_005,Dusktide Grotto,Mah'habara,AND(I(Defeat Hecatoncheir)|OR(PARTY(3|4|8|MED)|PARTY(3|5|7|MED))),
-tre_gpyu_012,Dusktide Grotto,Mah'habara,I(Defeat Hecatoncheir),
-tre_gpyu_006,Dusktide Grotto,Mah'habara,I(Defeat Hecatoncheir),
-tre_gpyu_007,Dusktide Grotto,Mah'habara,I(Defeat Hecatoncheir),
-tre_gpyu_015,An Asylum from Light,Mah'habara,AND(I(Defeat Hecatoncheir)|OR(PARTY(3|4|8|MED+SEN)|PARTY(3|5|7|MED+SEN))),
-tre_gpyu_014,An Asylum from Light,Mah'habara,AND(I(Defeat Hecatoncheir)|OR(PARTY(3|4|8|MED+SEN)|PARTY(3|5|7|MED+SEN))),
-tre_gpyu_008,An Asylum from Light,Mah'habara,AND(I(Defeat Hecatoncheir)|OR(PARTY(3|4|8|MED+SEN)|PARTY(3|5|7|MED+SEN))),
-tre_gpyu_009,An Asylum from Light,Mah'habara,AND(I(Defeat Hecatoncheir)|OR(PARTY(3|4|8|MED+SEN)|PARTY(3|5|7|MED+SEN))),
-tre_gpyu_013,An Asylum from Light,Mah'habara,I(Defeat Hecatoncheir),
-tre_gpyu_010,Abandoned Dig,Mah'habara,I(Defeat Hecatoncheir),
-tre_gpyu_018,Abandoned Dig,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),
-tre_gpyu_017,Abandoned Dig,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),
+tre_gpyu_004,Twilit Cavern,Mah'habara,,
+tre_gpyu_005,Dusktide Grotto,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_012,Dusktide Grotto,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_006,Dusktide Grotto,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_007,Dusktide Grotto,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_015,An Asylum from Light,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_014,An Asylum from Light,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_008,An Asylum from Light,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_009,An Asylum from Light,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_013,An Asylum from Light,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_010,Abandoned Dig,Mah'habara,AND(I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),
+tre_gpyu_018,Abandoned Dig,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),
+tre_gpyu_017,Abandoned Dig,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),
 tre_gptk_001,Subterranean Lake,Sulyya Springs,,
 tre_gptk_002,Subterranean Lake,Sulyya Springs,,
 tre_gptk_010,Subterranean Lake,Sulyya Springs,OR(PARTY(3|4|8|MED)|PARTY(3|5|7|MED)),
@@ -392,7 +392,7 @@ tre_lasd_007,The Tesseracts 3rd Section,Orphan's Cradle,,Wrath
 tre_lasd_012,The Tesseracts 3rd Section,Orphan's Cradle,,Wrath
 tre_lasd_004,The Tesseracts 3rd Section,Orphan's Cradle,I(Chapter 13 Fights),Wrath
 tre_lasd_010,The Tesseracts 3rd Section,Orphan's Cradle,,Wrath
-tre_lasd_011,The Tesseracts 3rd Section,Orphan's Cradle,I(Chapter 13 Fights),
+tre_lasd_011,The Tesseracts 3rd Section,Orphan's Cradle,,
 tre_lasd_013,The Tesseracts 4th Section,Orphan's Cradle,I(Chapter 13 Fights),
 tre_lasd_014,The Tesseracts 4th Section,Orphan's Cradle,I(Chapter 13 Fights),
 tre_lasd_015,The Tesseracts 4th Section,Orphan's Cradle,I(Chapter 13 Fights),Wrath
@@ -464,8 +464,8 @@ tre_ms_t009_01,Mission 28: Ceratosaur,Oerba,I(Rank C Hunts),Mission
 tre_ms_t009_02,Mission 28: Ceratosaur Repeat,Oerba,I(Rank C Hunts),Mission|Missable
 tre_ms_n015_01,Mission 29: Juggernaut,Taejin's Tower,AND(I(Rank B Hunts)|A(Mah'habara)),Mission
 tre_ms_n015_02,Mission 29: Juggernaut Repeat,Taejin's Tower,AND(I(Rank B Hunts)|A(Mah'habara)),Mission|Missable
-tre_ms_k003_01,Mission 30: Syphax,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),Mission
-tre_ms_k003_02,Mission 30: Syphax Repeat,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),Mission|Missable
+tre_ms_k003_01,Mission 30: Syphax,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),Mission
+tre_ms_k003_02,Mission 30: Syphax Repeat,Mah'habara,AND(I(Rank B Hunts)|I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)|A(Aggra's Pasture)),Mission|Missable
 tre_ms_t010_01,Mission 31: Pulsework Champion,Haerii Archaeopolis,I(Rank B Hunts),Mission
 tre_ms_t010_02,Mission 31: Pulsework Champion Repeat,Haerii Archaeopolis,I(Rank B Hunts),Mission|Missable
 tre_ms_n014_01,Mission 32: Amam,Archylte Steppe,AND(I(Rank B Hunts)|A(Vallis Media)),Mission
@@ -510,8 +510,8 @@ tre_ms_n036_01,Mission 51: Attacus,Faultwarrens,I(Rank A Hunts),Mission
 tre_ms_n036_02,Mission 51: Attacus Repeat,Faultwarrens,I(Rank A Hunts),Mission|Missable
 tre_ms_n010_01,Mission 52: Zirnitra,Archylte Steppe,I(Rank A Hunts),Mission
 tre_ms_n010_02,Mission 52: Zirnitra Repeat,Archylte Steppe,I(Rank A Hunts),Mission|Missable
-tre_ms_n044_01,Mission 53: Zirnitra,Yaschas Massif,AND(I(Rank A Hunts)|I(Defeat Hecatoncheir)),Mission
-tre_ms_n044_02,Mission 53: Zirnitra Repeat,Yaschas Massif,AND(I(Rank A Hunts)|I(Defeat Hecatoncheir)),Mission|Missable
+tre_ms_n044_01,Mission 53: Zirnitra,Yaschas Massif,AND(I(Rank A Hunts)|I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),Mission
+tre_ms_n044_02,Mission 53: Zirnitra Repeat,Yaschas Massif,AND(I(Rank A Hunts)|I(Defeat Rust Puddings)|I(Defeat Hecatoncheir)),Mission|Missable
 tre_ms_k004_01,Mission 54: Gigantuar,Archylte Steppe,I(Rank B Hunts),Mission
 tre_ms_k004_02,Mission 54: Gigantuar Repeat,Archylte Steppe,I(Rank B Hunts),Mission|Missable
 tre_ms_n018_01,Mission 55: Neochu,Aggra's Pasture,AND(I(Rank A Hunts)|A(Oerba)),Mission
