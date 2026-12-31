@@ -17,13 +17,9 @@ public class TreasureData : FF13ItemLocation, IDataStoreItemProvider<DataStoreTr
     public override List<string> Traits { get; set; }
     [RowIndex(2)]
     public override List<string> Areas { get; set; }
-    public override List<string> Characters { get; set; }
-    [RowIndex(5)]
-    public override int BaseDifficulty { get; set; }
 
     public TreasureData(SeedGenerator generator, string[] row) : base(generator, row)
     {
-        Characters = FF13RandoHelpers.ParseReqCharas(row[6]);
     }
 
     public override void SetItem(string newItem, int newCount)
@@ -34,7 +30,7 @@ public class TreasureData : FF13ItemLocation, IDataStoreItemProvider<DataStoreTr
         t.iItemCount = (uint)newCount;
     }
 
-    public override (string, int)? GetItem(bool orig)
+    protected override (string Item, int Amount)? GetStoredItem(bool orig)
     {
         DataStoreTreasurebox t = GetItemData(orig);
         return (t.sItemResourceId, (int)t.iItemCount);
@@ -44,10 +40,5 @@ public class TreasureData : FF13ItemLocation, IDataStoreItemProvider<DataStoreTr
     {
         TreasureRando treasureRando = Generator.Get<TreasureRando>();
         return orig ? treasureRando.treasuresOrig[ID] : treasureRando.treasures[ID];
-    }
-
-    public override bool CanReplace(ItemLocation location)
-    {
-        throw new System.NotImplementedException();
     }
 }

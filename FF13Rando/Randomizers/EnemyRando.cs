@@ -9,7 +9,6 @@ public class EnemyRando : Randomizer
 {
     public DataStoreWDB<DataStoreCharaFamily> charaFamily = new();
     public DataStoreWDB<DataStoreBtCharaSpec> btCharaSpec = new();
-    public DataStoreWDB<DataStoreBtCharaSpec> btCharaSpecOrig = new();
 
     public EnemyRando(SeedGenerator randomizers) : base(randomizers) { }
 
@@ -18,7 +17,6 @@ public class EnemyRando : Randomizer
         RandoUI.SetUIProgressIndeterminate("Loading Enemy Data...");
         charaFamily.LoadWDB(Generator, "13", @"\db\resident\charafamily.wdb");
         btCharaSpec.LoadWDB(Generator, "13", @"\db\resident\bt_chara_spec.wdb");
-        btCharaSpecOrig.LoadWDB(Generator, "13", @"\db\resident\bt_chara_spec.wdb");
     }
     public override void Randomize()
     {

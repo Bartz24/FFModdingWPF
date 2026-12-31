@@ -24,6 +24,8 @@ public class FF13Flags
         public static ToggleFlagProperty RandCrystAbiAll, ShuffleCrystMisc, RandTPMax;
         public static ComboBoxFlagProperty TPBorderType, CPCostType;
         public static NumberFlagProperty RunSpeedMultValue, CPCostMultValue;
+        public static Flag InitCP;
+        public static NumberFlagProperty InitCPAmount;
 
         internal static void Init()
         {
@@ -61,6 +63,25 @@ public class FF13Flags
                 FlagID = "ShuffleCrystRole",
                 DescriptionFormat = "Randomizes the order of the crystarium nodes in each role. Abilities may be out of order in terms of pre-required abilities."
             }.Register(FlagType.Stats);
+
+            InitCP = new Flag(false)
+            {
+                Text = "Start with CP",
+                FlagID = "InitCP",
+                DescriptionFormat = "Each character starts with the selected amount of CP, including characters recruited later.",
+                Aesthetic = true
+            }.Register(FlagType.Stats);
+
+            InitCPAmount = new NumberFlagProperty(500)
+            {
+                Text = "",
+                ID = "InitCPAmt",
+                Description = "",
+                ValueText = "CP:",
+                MinValue = 0,
+                MaxValue = 10000,
+                StepSize = 100
+            }.Register(InitCP);
 
             ModifiedCPCosts = new Flag(false)
             {
@@ -202,10 +223,31 @@ public class FF13Flags
         public static Flag Treasures, ShuffleRoles, ShuffleShops, StartingEquip, ShopContents;
         public static ToggleFlagProperty KeyRoles, KeyInitRoles, KeyStages, KeyEidolith, KeyShops, KeyReins, KeyPlaceTreasure, KeyPlaceMissions, ReplaceAny, AnyShop, ShopContentOrder;
         public static ComboBoxFlagProperty KeyDepth;
-        public static NumberFlagProperty DifficultyScaling, ReplaceRank;
+        public static NumberFlagProperty ReplaceRank;
+        public const int WrathCount = 13;
+        public static Flag CustomizeNarthex;
+        public static NumberFlagProperty WrathRequired;
+        public static int NarthexRequirement => CustomizeNarthex?.FlagEnabled == true ? Math.Clamp(WrathRequired.Value, 0, WrathCount) : WrathCount;
 
         internal static void Init()
         {
+            CustomizeNarthex = new Flag(false)
+            {
+                Text = "Narthex Requirement",
+                FlagID = "CustomizeNarthex",
+                DescriptionFormat = "Choose how many Wrath of Ragnarok items are needed to enter the Narthex. Ranges from 0 to 13. Selecting 0 will remove the requirements and the final bosses can be fought at any time once you get to Chapter 13."
+            }.Register(FlagType.Items);
+
+            WrathRequired = new NumberFlagProperty(WrathCount)
+            {
+                Text = "Wrath of Ragnarok",
+                ID = "WrathRequired",
+                Description = "Set to 0 to open the portal immediately. Entering the Narthex does not consume the items.",
+                ValueText = "Copies required",
+                MinValue = 0,
+                MaxValue = WrathCount
+            }.Register(CustomizeNarthex);
+
             Treasures = new Flag(false)
             {
                 Text = "Randomize Item Locations",
@@ -273,26 +315,10 @@ public class FF13Flags
 
             KeyDepth = new ComboBoxFlagProperty("Normal")
             {
-                Text = "Item Difficulty Depth",
+                Text = "Key Item Placement Depth",
                 ID = "KeyDepth",
-                Description = "Key items will be more likely to appear in more difficult locations.\n\n" +
-                "Depths:\n" +
-                "    Normal - Each location is equally likely.\n" +
-                "    Hard - Each level of depth/difficulty increases likelihood of that location by 1.10x.\n" +
-                "    Hard+ - Each level of depth/difficulty increases likelihood of that location by 1.20x.\n" +
-                "    Hard++ - Each level of depth/difficulty increases likelihood of that location by 1.50x.\n" +
-                "    Hard+++ - Each level of depth/difficulty increases likelihood of that location by 2.00x.",
+                Description = "Higher settings limit how many groups of newly accessible locations the placer considers at a time.",
                 Values = new string[] { "Normal", "Hard", "Hard+", "Hard++", "Hard+++" }.ToList()
-            }.Register(Treasures);
-
-            DifficultyScaling = new NumberFlagProperty(0)
-            {
-                Text = "Difficulty Handicap",
-                ID = "DiffScale",
-                Description = "Item locations will be given a handicap to their difficulty to decrease the number of required roles and crystarium expansions used in logic. The higher the handicap, the less important key items will be forced to appear in easier locations.",
-                ValueText = "+",
-                MinValue = 0,
-                MaxValue = 5
             }.Register(Treasures);
 
             ReplaceRank = new NumberFlagProperty(0)
@@ -368,25 +394,23 @@ public class FF13Flags
             {
                 Text = "Randomize Enemies",
                 FlagID = "Enemies",
-                DescriptionFormat = "Randomizes enemies."
+                DescriptionFormat = "Randomizes enemies in battle. Field enemies keep their original appearance."
             }.Register(FlagType.Enemies);
 
-            EnemyVariety = new ComboBoxFlagProperty("1-1 Only")
+            EnemyVariety = new ComboBoxFlagProperty("1-to-1 Only")
             {
                 Text = "Enemy Variety",
                 ID = "EnemyVariety",
-                Description = "1-to-1 Only - Encounters will be as they appear on the map.\n\n\n" +
-                "NOTE: The following options will result in mismatched enemies between what appears in the map and in battle.\n\n" +
-                "Randomize Each Enemy - Change each enemies to an enemy also visible on the map.\n\n" +
-                "Randomize Each Enemy with New Enemies - Change each enemy and allow adding new enemies to the area. This may cause crashes so use at your own risk.",
-                Values = new string[] { "1-to-1 Only", "Randomize Each Enemy", "Randomize Each Enemy with New Enemies [EXPERIMENTAL]" }.ToList()
+                Description = "1-to-1 Only - Each enemy type has one unique replacement across the entire game.\n\n" +
+                "Randomize Each Enemy with New Enemies - Choose each enemy independently from the full pool.",
+                Values = new string[] { "1-to-1 Only", "Randomize Each Enemy with New Enemies [EXPERIMENTAL]" }.ToList()
             }.Register(EnemiesFlag);
 
             EnemyRank = new NumberFlagProperty(0)
             {
                 Text = "Enemy Rank Range",
                 ID = "EnemyRank",
-                Description = "Enemies can be replaced by enemies by enemies within the specified value of its \"Rank\".",
+                Description = "Sets the maximum rank difference between an enemy and its replacement.",
                 ValueText = "Enemy Rank +/-",
                 MinValue = 0,
                 MaxValue = 15

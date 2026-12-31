@@ -19,6 +19,7 @@ public class DataStoreWDB<T> : DataStoreWDBEntry where T : DataStoreWDBEntry, ne
     private Dictionary<string, string> StringPointerMapping;
     private Dictionary<string, string> StringPointerEndingMapping;
 
+    public bool AlignStringTable { get; init; }
     public T this[string id] => Entries[id];
 
     public List<string> Keys => Entries.Keys.ToList();
@@ -146,8 +147,10 @@ public class DataStoreWDB<T> : DataStoreWDBEntry where T : DataStoreWDBEntry, ne
 
             uint dataOffset = 0x10 + (uint)((Entries.Count + 4) * 0x20);
 
-            newData = newData.Concat(CreateDataEntry("!!string", dataOffset, (uint)StringList.Data.Length));
-            dataOffset += (uint)StringList.Data.Length;
+            byte[] stringData = StringList.Data;
+            int padding = AlignStringTable ? (4 - stringData.Length % 4) % 4 : 0;
+            newData = newData.Concat(CreateDataEntry("!!string", dataOffset, (uint)stringData.Length));
+            dataOffset += (uint)(stringData.Length + padding);
             newData = newData.Concat(CreateDataEntry("!!strtypelist", dataOffset, (uint)StrTypeList.Length));
             dataOffset += (uint)StrTypeList.Length;
             newData = newData.Concat(CreateDataEntry("!!typelist", dataOffset, (uint)TypeList.Length));
@@ -163,7 +166,11 @@ public class DataStoreWDB<T> : DataStoreWDBEntry where T : DataStoreWDBEntry, ne
                 dataOffset += (uint)Entries[id].Data.Length;
             }
 
-            newData = newData.Concat(StringList.Data);
+            newData = newData.Concat(stringData);
+            if (padding > 0)
+            {
+                newData = newData.Concat(new byte[padding]);
+            }
             newData = newData.Concat(StrTypeList);
             newData = newData.Concat(TypeList);
             newData = newData.Concat(Version);

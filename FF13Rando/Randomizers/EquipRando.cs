@@ -40,18 +40,20 @@ public partial class EquipRando : Randomizer
         items.Copy("key_c_shiva", "cry_stage");
         items.Copy("key_c_shiva", "ap_item");
 
-        for (int i = 1; i <= 13; i++)
-        {
-            items.Copy("key_receiver", "chap_prog_" + i.ToString("00"));
-            items.Copy("key_receiver", "chap_comp_" + i.ToString("00"));
-        }
-
         FileHelpers.ReadCSVFile(@"data\items.csv", row =>
         {
             ItemData i = new(row)
             {
                 SortIndex = itemData.Count
             };
+            if (i.IsCustomKey)
+            {
+                if (Generator is FF13ManualSeedGenerator)
+                {
+                    return;
+                }
+                items.Copy("key_c_shiva", i.ID);
+            }
             itemData.Add(i.ID, i);
         }, FileHelpers.CSVFileHeader.HasHeader);
 
@@ -95,7 +97,6 @@ public partial class EquipRando : Randomizer
 
         items["cry_stage"].sItemNameStringId = newNames[0];
         items["cry_stage"].sHelpStringId = "$mb_000_00eh";
-        newNames.RemoveAt(0);
         textRando.mainSysUS[items["cry_stage"].sItemNameStringId] = "Crystarium Expansion{End}{StraightLine}Crystarium Expansions{End}{Article}a{End}";
 
         items["ap_item"].sItemNameStringId = "$ap_item";
@@ -103,25 +104,18 @@ public partial class EquipRando : Randomizer
         textRando.mainSysUS.Add(items["ap_item"].sItemNameStringId, "AP Item{End}{StraightLine}AP Items{End}{Article}an");
         textRando.mainSysUS.Add(items["ap_item"].sHelpStringId, "Archipelago Manual Item");
 
-        string chapterProgress = newNames[0];
-        newNames.RemoveAt(0);
-        textRando.mainSysUS[chapterProgress] = "Used for tracking in the rando to determine current progress in each chapter.";
-        string chapterComplete = newNames[0];
-        newNames.RemoveAt(0);
-        textRando.mainSysUS[chapterComplete] = "Used for tracking in the rando to determine completed chapters.";
-        for (int i = 1; i <= 13; i++)
+        foreach (ItemData key in itemData.Values.Where(item => item.IsCustomKey))
         {
-            items["chap_prog_" + i.ToString("00")].sItemNameStringId = newNames[0];
-            newNames.RemoveAt(0);
-            items["chap_prog_" + i.ToString("00")].sHelpStringId = chapterProgress;
-            string singular = "Chapter " + i + " Progress";
-            textRando.mainSysUS[items["chap_prog_" + i.ToString("00")].sItemNameStringId] = singular + "{End}{StraightLine}" + singular + "s" + "{End}{Article}a";
-
-            items["chap_comp_" + i.ToString("00")].sItemNameStringId = newNames[0];
-            newNames.RemoveAt(0);
-            items["chap_comp_" + i.ToString("00")].sHelpStringId = chapterComplete;
-            string singularComp = "Chapter " + i + " Completed";
-            textRando.mainSysUS[items["chap_comp_" + i.ToString("00")].sItemNameStringId] = singularComp + "{End}{StraightLine}" + singularComp + "s" + "{End}{Article}a";
+            DataStoreItem item = items[key.ID];
+            item.sItemNameStringId = "$" + key.ID;
+            item.sHelpStringId = "$" + key.ID + "h";
+            textRando.mainSysUS.Add(item.sItemNameStringId, key.Name);
+            string help = key.Traits.Contains("Party") ? $"{key.Name} will join the party."
+                : key.Traits.Contains("MissionRank") ? "Unlocks the next mission rank in order from D to C, B, and A."
+                : key.Traits.Contains("Wrath") ? $"Opens the path to the Narthex. Requires {FF13Flags.Items.NarthexRequirement} of {FF13Flags.Items.WrathCount}."
+                : key.Traits.Contains("Paling") ? "Removes the paling on the Archylte Steppe."
+                : "Allows entry to the chapter from the {Italic}Lindblum{Italic}.";
+            textRando.mainSysUS.Add(item.sHelpStringId, help);
         }
 
         RandomizeEquipmentPassivesAndStats();

@@ -190,28 +190,26 @@ public abstract class ItemReq
         }
 
         List<string> args = new();
-        int parantheses = 0;
-        for (int i = 0; i < argString.Length; i++)
+        int depth = 0;
+        int argumentStart = 0;
+        for (int index = 0; index < argString.Length; index++)
         {
-            if (argString[i] == '(')
+            if (argString[index] == '(')
             {
-                parantheses++;
+                depth++;
             }
-
-            if (argString[i] == ')')
+            else if (argString[index] == ')')
             {
-                parantheses--;
+                depth--;
             }
-
-            if (argString[i] == '|' && parantheses == 0)
+            else if (argString[index] == '|' && depth == 0)
             {
-                args.Add(argString.Substring(0, i));
-                argString = argString.Substring(i + 1);
-                i = 0;
+                args.Add(argString[argumentStart..index]);
+                argumentStart = index + 1;
             }
         }
 
-        args.Add(argString);
+        args.Add(argString[argumentStart..]);
         if (parseMapping.ContainsKey(name))
         {
             ItemReq req = parseMapping[name](args);

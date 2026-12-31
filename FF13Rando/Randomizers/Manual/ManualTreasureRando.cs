@@ -1,11 +1,30 @@
 ﻿using Bartz24.RandoWPF;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FF13Rando;
 
 public class ManualTreasureRando : TreasureRando
 {
     public ManualTreasureRando(SeedGenerator randomizers) : base(randomizers) { }
+
+    public override void Load()
+    {
+        base.Load();
+        foreach (FF13ItemLocation location in ItemLocations.Values)
+        {
+            if (location is FF13EventLocation || FF13ItemReq.FindRequirements<FF13ItemReq>(location.Requirements).Any())
+            {
+                continue;
+            }
+
+            List<string> requirements = location.Requirements.GetPossibleRequirements();
+            if (requirements.RemoveAll(item => item.StartsWith("key_chr_") || item.StartsWith("key_c_")) > 0)
+            {
+                location.Requirements = requirements.Count == 0 ? ItemReq.TRUE : ItemReq.And(requirements.ToArray());
+            }
+        }
+    }
 
     public override void Randomize()
     {
@@ -25,7 +44,7 @@ public class ManualTreasureRando : TreasureRando
 
         foreach (FF13ItemLocation loc in ItemLocations.Values)
         {
-            if (ignoreList.Contains(loc.ID))
+            if (loc is FF13EventLocation || ignoreList.Contains(loc.ID))
             {
                 continue;
             }

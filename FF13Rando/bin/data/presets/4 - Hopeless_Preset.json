@@ -137,10 +137,6 @@
           "ID": "KeyDepth"
         },
         {
-          "Value": 5,
-          "ID": "DiffScale"
-        },
-        {
           "Value": 15,
           "ID": "JunkRange"
         },
@@ -184,7 +180,7 @@
       "FlagID": "Enemies",
       "FlagProperties": [
         {
-          "SelectedValue": "Randomize Each Enemy",
+          "SelectedValue": "Randomize Each Enemy with New Enemies [EXPERIMENTAL]",
           "ID": "EnemyVariety"
         },
         {

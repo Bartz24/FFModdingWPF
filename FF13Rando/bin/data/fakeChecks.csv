@@ -1,0 +1,35 @@
+Event,Area,Required Items
+Defeat Beta Behemoth,Hanging Edge,AND(HP(250|1)|OR(SHOP(it_potion)|ABILITYTRAIT(Healing|1)))
+Defeat Manasvin 3,Lake Bresha,OR(PARTY(2|2|1|SEN+RAV)|PARTY(2|2|2|RAV)|PARTY(3|1|1|SEN+RAV))
+Defeat Garuda,Lake Bresha,
+Defeat Shiva,Lake Bresha,I(key_chr_sno)
+Defeat Pantheron x4,Vile Peaks,AND(HP(225|1)|OR(SHOP(it_potion)|ABILITYTRAIT(Healing|1)))
+Defeat Dreadnought,Vile Peaks,OR(PARTY(2|2|2|RAV)|PARTY(2|3|2)|PARTY(3|1|2))
+Defeat Odin,Vile Peaks,AND(I(key_chr_lig)|OR(I(key_c_odin)|PARTY(1|3|3)|PARTY(2|2|3)|PARTY(3|1|2)))
+Chapter 5 Fights,Gapra Whitewood,AND(OR(PARTY(2|2|3|RAV)|PARTY(3|2|2|RAV))|OR(SHOP(it_potion)|ABILITYTRAIT(Healing|1)))
+Chapter 6 Fights,Sunleth Waterscape,AND(OR(PARTY(2|2|3|COM)|PARTY(3|2|2|COM))|OR(SHOP(it_potion)|ABILITYTRAIT(Healing|1)))
+Chapter 7 Fights,Palumpolum,AND(OR(PARTY(3|3|3)|PARTY(2|3|4))|OR(SHOP(it_potion)|ABILITYTRAIT(Healing|1)))
+Defeat Shiva Stadium,Palumpolum,AND(I(key_chr_sno)|I(key_c_shiva))
+Defeat Ushumgal 1,Palumpolum,
+Defeat Ushumgal 2,Palumpolum,OR(PARTY(3|3|4|SAB)|PARTY(3|3|4|SEN)|PARTY(2|3|5|SAB))
+Chapter 8 Fights,Nautilus,AND(OR(PARTY(3|3|3)|PARTY(2|3|4))|OR(SHOP(it_potion)|ABILITYTRAIT(Healing|1)))
+Defeat Brynhildr,Nautilus,AND(I(key_chr_saz)|OR(I(key_c_bryn)|PARTY(2|3|5)|PARTY(3|3|4)))
+Defeat Kalavinka,Palamecia,
+Chapter 10 Fights,Fifth Ark,OR(PARTY(3|3|6|MED)|PARTY(3|4|5|MED))
+Defeat Cid,Fifth Ark,OR(PARTY(3|4|6|MED)|PARTY(3|5|5|MED))
+Defeat Bahamut,Fifth Ark,I(key_chr_fan)
+Defeat Alexander,Vallis Media,AND(I(key_chr_hop)|OR(I(key_c_alexa)|PARTY(3|4|7|MED+SEN)|PARTY(3|5|6|MED+SYN)))
+Defeat Rust Puddings,Mah'habara,OR(PARTY(3|4|8|MED+SEN)|PARTY(3|5|7|MED+SYN))
+Defeat Hecatoncheir,Mah'habara,AND(I(key_chr_van)|OR(I(key_c_heca)|PARTY(3|4|8|MED+SEN)|PARTY(3|5|7|MED+SYN)))
+Clear Missions 21-23,Taejin's Tower,AND(I(Rank C Hunts)|I(Rank B Hunts))
+Clear Missions 24-26,Taejin's Tower,AND(I(Clear Missions 21-23)|I(Rank B Hunts))
+Defeat Dahaka,Taejin's Tower,AND(I(Clear Missions 24-26)|OR(PARTY(3|5|8|MED)|PARTY(3|6|7)))
+Defeat Barthandelus 2,Oerba,
+Defeat Proudclad 1,Eden,OR(PARTY(3|5|9)|PARTY(3|6|8))
+Defeat Proudclad 2,Eden,
+Enter the Narthex,Orphan's Cradle,WRATH()
+Chapter 13 Fights,Orphan's Cradle,OR(PARTY(3|5|9)|PARTY(3|6|8))
+Rank D Hunts,Archylte Steppe,AND(I(key_mis_rank|1)|OR(PARTY(3|4|7|MED)|PARTY(3|5|6|MED)))
+Rank C Hunts,Archylte Steppe,AND(I(key_mis_rank|2)|OR(PARTY(3|4|8|MED)|PARTY(3|5|7|MED)))
+Rank B Hunts,Archylte Steppe,AND(I(key_mis_rank|3)|OR(PARTY(3|5|8|MED)|PARTY(3|6|7)))
+Rank A Hunts,Archylte Steppe,AND(I(key_mis_rank|4)|PARTY(3|6|10)|I(key_ctool))

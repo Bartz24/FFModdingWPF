@@ -79,9 +79,10 @@ public class FF13SeedGenerator : SeedGenerator
         Randomizers = new()
         {
             new EquipRando(this),
-            new TreasureRando(this),
+            new EventFlagsRando(this),
             new CrystariumRando(this),
             new ShopRando(this),
+            new TreasureRando(this),
             new BattleRando(this),
             new EnemyRando(this),
             new MusicRando(this),

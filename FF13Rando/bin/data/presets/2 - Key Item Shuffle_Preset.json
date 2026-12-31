@@ -137,10 +137,6 @@
           "ID": "KeyDepth"
         },
         {
-          "Value": 0,
-          "ID": "DiffScale"
-        },
-        {
           "Value": 3,
           "ID": "JunkRange"
         },
@@ -189,7 +185,7 @@
       "FlagID": "Enemies",
       "FlagProperties": [
         {
-          "SelectedValue": "Enemies Stay to the Same Area",
+          "SelectedValue": "1-to-1 Only",
           "ID": "EnemyVariety"
         },
         {

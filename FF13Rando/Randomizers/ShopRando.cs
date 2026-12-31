@@ -2,6 +2,7 @@
 using Bartz24.Docs;
 using Bartz24.FF13;
 using Bartz24.RandoWPF;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -9,14 +10,35 @@ namespace FF13Rando;
 
 public class ShopRando : Randomizer
 {
+    public static IReadOnlyDictionary<string, string> ShopKeys { get; } = new Dictionary<string, string>
+    {
+        ["shop_item_a"] = "key_shop_00",
+        ["shop_item_b"] = "key_shop_01",
+        ["shop_wea_a"] = "key_shop_02",
+        ["shop_wea_b"] = "key_shop_03",
+        ["shop_wea_d"] = "key_shop_05",
+        ["shop_acc_a"] = "key_shop_06",
+        ["shop_acc_b"] = "key_shop_07",
+        ["shop_acc_c"] = "key_shop_08",
+        ["shop_acc_d"] = "key_shop_09",
+        ["shop_mat_a"] = "key_shop_10",
+        ["shop_mat_b"] = "key_shop_11",
+        ["shop_mat_c"] = "key_shop_12",
+        ["shop_mat_d"] = "key_shop_13",
+    };
+
+    private int vanillaCount;
     public DataStoreWDB<DataStoreShop> shops = new();
+
     public ShopRando(SeedGenerator randomizers) : base(randomizers) { }
 
     public override void Load()
     {
         RandoUI.SetUIProgressIndeterminate("Loading Shop Data...");
         shops.LoadWDB(Generator, "13", @"\db\resident\shop.wdb");
+        vanillaCount = ShopKeys.Keys.Sum(shopId => shops.Values.Last(shop => shop.ID.StartsWith(shopId)).GetItems().Count);
     }
+
     public override void Randomize()
     {
         //TODO: add option to lock in high quality upgrading components?
@@ -25,24 +47,7 @@ public class ShopRando : Randomizer
         if (FF13Flags.Items.ShopContents.FlagEnabled)
         {
             FF13Flags.Items.ShopContents.SetRand();
-            List<string> shopIDs = new()
-            {
-                "shop_acc_a",
-                "shop_acc_b",
-                "shop_acc_c",
-                "shop_acc_d",
-                "shop_item_a",
-                "shop_item_b",
-                "shop_mat_a",
-                "shop_mat_b",
-                "shop_mat_c",
-                "shop_mat_d",
-                "shop_wea_a",
-                "shop_wea_b",
-                "shop_wea_d"
-            };
-
-            int vanillaCount = shopIDs.Select(id => shops.Values.Where(s => s.ID.StartsWith(id)).Last()).Select(s => s.GetItems().Count).Sum();
+            List<string> shopIDs = ShopKeys.Keys.Order(StringComparer.Ordinal).ToList();
 
             Dictionary<string, List<string>> newShopContents = shopIDs.ToDictionary(s => s, _ => new List<string>());
             StatValues shopWeights = new(shopIDs.Count);
@@ -55,7 +60,7 @@ public class ShopRando : Randomizer
                 newShopContents[shop].Add(i.ID);
             });
 
-            List<ItemData> remaining = equipRando.itemData.Values.Where(i => !i.Traits.Contains("Force")).Shuffle().ToList();
+            List<ItemData> remaining = equipRando.itemData.Values.Where(i => !i.Traits.Contains("Force") && i.Category != "Key").Shuffle().ToList();
 
             shopIDs.ForEach(id =>
             {
