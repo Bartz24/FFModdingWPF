@@ -484,7 +484,7 @@ public class FF13CombatRequirementTests
                 "tre_snls_001" or "tre_snls_002" or "tre_snls_004" or "tre_snls_007" or "tre_snls_008" or
                 "tre_pmpm_001" or "tre_pmpm_002" or "tre_pmpm_003" or "tre_pmpm_004" or "tre_pmpm_005" or "tre_pmpm_012" or
                 "tre_nati_004" or "tre_nati_005" or
-                "tre_lasd_005" or "tre_lasd_006" or "tre_lasd_007" or "tre_lasd_008" or "tre_lasd_009" or "tre_lasd_010" or "tre_lasd_012";
+                "tre_lasd_005" or "tre_lasd_006" or "tre_lasd_007" or "tre_lasd_008" or "tre_lasd_009" or "tre_lasd_010" or "tre_lasd_011" or "tre_lasd_012";
             Assert.AreEqual(openingReward, reward.AreItemReqsMet(state), reward.ID);
             Assert.AreEqual(!openingReward, reward.Requirements.GetPossibleRequirements().Contains(eventName), reward.ID);
         }
@@ -707,7 +707,7 @@ public class FF13CombatRequirementTests
         state.ItemsAvailable["rol_lig_med"] = 1;
         Assert.IsTrue(requirement.IsValid(state));
         Assert.IsTrue(requirement.GetPossibleRequirements().Contains("rol_lig_med"));
-        Assert.IsTrue(requirement.GetArchipelagoPreamble("FF13").Any(preamble => preamble.Contains("AtLeastRule")));
+        StringAssert.Contains(requirement.GetArchipelagoRule(itemId => itemId), "AtLeast(2, ");
     }
 
     [TestMethod]
