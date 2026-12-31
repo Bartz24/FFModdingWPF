@@ -21,5 +21,5 @@ public class ShopItemReq : FF13ItemReq
         }
     }
 
-    public override string GetDisplay(Func<string, string> itemNameFunc) => $"{itemNameFunc(Value)} in a shop";
+    public override string GetDisplay(Func<string, string> itemNameFunc) => $"{itemNameFunc(Value)} in Shops";
 }

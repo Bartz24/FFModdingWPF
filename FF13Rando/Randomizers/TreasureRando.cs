@@ -25,7 +25,13 @@ public partial class TreasureRando : Randomizer
     {
         ItemReq.RegisterMapping("HP", args => new HPItemReq(int.Parse(args[0]), int.Parse(args[1])));
         ItemReq.RegisterMapping("ABILITY", args => new AbilityItemReq(args[0], int.Parse(args[1])));
+        ItemReq.RegisterMapping("ABILITYTRAIT", args => new AbilityTraitItemReq(args[0], int.Parse(args[1])));
+        ItemReq.RegisterMapping("PARTY", PartyItemReq.FromArguments);
+        ItemReq.RegisterMapping("SUMMON", SummonItemReq.FromArguments);
         ItemReq.RegisterMapping("SHOP", args => new ShopItemReq(args[0]));
+        ItemReq.RegisterMapping("WRATH", _ => FF13Flags.Items.NarthexRequirement == 0
+            ? ItemReq.TRUE
+            : ItemReq.Item("key_wrath", FF13Flags.Items.NarthexRequirement));
     }
 
     public TreasureRando(SeedGenerator randomizers) : base(randomizers) { }
@@ -60,6 +66,12 @@ public partial class TreasureRando : Randomizer
             ItemLocations.Add(e.ID, e);
         }, FileHelpers.CSVFileHeader.HasHeader);
 
+        FileHelpers.ReadCSVFile(@"data\fakeChecks.csv", row =>
+        {
+            FF13EventLocation progressionEvent = new(Generator, row);
+            ItemLocations.Add(progressionEvent.ID, progressionEvent);
+        }, FileHelpers.CSVFileHeader.HasHeader);
+
         hintData.Clear();
 
         string[] chars = { "lig", "fan", "hop", "saz", "sno", "van" };
@@ -81,6 +93,7 @@ public partial class TreasureRando : Randomizer
             AddTreasure($"z_ini_{c}_wea", $"wea_{c}_001", 1);
         }
 
+        AddTreasure("z_ini_cp", "", FF13Flags.Stats.InitCP.FlagEnabled ? FF13Flags.Stats.InitCPAmount.Value : 0);
         AddTreasure("z_ini_potion", "it_potion", 5);
         AddTreasure("z_ini_gil", "", 200);
         AddTreasure("z_ini_shop", "key_shop_00", 1);
@@ -132,11 +145,54 @@ public partial class TreasureRando : Randomizer
         if (Generator is not FF13ManualSeedGenerator)
         {
             InitializePartyItems();
+            InitializeChapterItems();
+            InitializeWrathItems();
+            foreach (FF13ItemLocation source in ItemLocations.Values.Where(location => location.Traits.Contains("MissionRank")))
+            {
+                source.SetSourceItem("key_mis_rank", 1);
+            }
+
+            ItemLocations["tre_ms_k002_01"].SetSourceItem("key_pal_namva", 1);
+            ItemLocations["tre_ms_k003_01"].SetSourceItem("key_pal_haerii", 1);
+            ItemLocations["tre_ms_n009_01"].SetSourceItem("key_pal_fault", 1);
         }
 
         AreaGraph = new(Generator);
         AreaGraph.ReadFromCSVs(@"data\areas.csv", @"data\areaConnections.csv");
         AreaGraph.VerifyIntegrity();
+    }
+
+    private void InitializeWrathItems()
+    {
+        List<FF13ItemLocation> sources = ItemLocations.Values.Where(location => location.Traits.Contains("Wrath")).ToList();
+        if (sources.Count != FF13Flags.Items.WrathCount)
+        {
+            throw new InvalidOperationException($"Expected {FF13Flags.Items.WrathCount} Wrath of Ragnarok sources in treasures.csv.");
+        }
+
+        foreach (FF13ItemLocation source in sources)
+        {
+            source.SetSourceItem("key_wrath", 1);
+        }
+
+        AddTreasure("z_cfg_wrath", "key_wrath", FF13Flags.Items.NarthexRequirement);
+    }
+
+    private void InitializeChapterItems()
+    {
+        List<ItemData> keys = Generator.Get<EquipRando>().itemData.Values.Where(item => item.Traits.Contains("Chapter")).OrderBy(item => item.ID, StringComparer.Ordinal).ToList();
+        List<FF13ItemLocation> sources = ItemLocations.Values.Where(location => location.Traits.Contains("Chapter")).ToList();
+        if (sources.Count != keys.Count || sources.Count == 0 || sources[0].ID != "z_ini_chapter")
+        {
+            throw new InvalidOperationException("Each chapter unlock needs one source in treasures.csv, starting with z_ini_chapter.");
+        }
+
+        // The unshuffled layout follows CSV order. The starting check participates in normal placement.
+        AddTreasure(sources[0].ID, keys[0].ID, 1);
+        for (int sourceIndex = 1; sourceIndex < sources.Count; sourceIndex++)
+        {
+            sources[sourceIndex].SetSourceItem(keys[sourceIndex].ID, 1);
+        }
     }
 
     private void InitializePartyItems()
@@ -183,36 +239,53 @@ public partial class TreasureRando : Randomizer
 
     public override void PostLoad()
     {
+        BattleRando battleRando = Generator.Get<BattleRando>();
+        EnemyRando enemyRando = Generator.Get<EnemyRando>();
+        foreach (BattleDropData battleDrop in ItemLocations.Values.OfType<BattleDropData>())
+        {
+            battleDrop.MoveToTreasure(this, battleRando.btscene[battleDrop.ID]);
+        }
+
+        foreach (EnemyDropData enemyDrop in ItemLocations.Values.OfType<EnemyDropData>())
+        {
+            enemyDrop.MoveToTreasure(this, enemyRando.btCharaSpec);
+        }
+
         if (Generator is FF13ManualSeedGenerator)
         {
             return;
         }
 
         RandoUI.SetUIProgressDeterminate("Randomizing Treasure Data...", 70, 100);
-        if (FF13Flags.Items.ShuffleRoles.FlagEnabled)
+        ShuffleRoleItems();
+        ShuffleShopKeys();
+    }
+
+    private void ShuffleRoleItems()
+    {
+        if (!FF13Flags.Items.ShuffleRoles.FlagEnabled)
         {
-            FF13Flags.Items.ShuffleRoles.SetRand();
-            string[] chars = { "lig", "fan", "hop", "saz", "sno", "van" };
-            string[] roles = { "com", "rav", "sen", "syn", "sab", "med" };
-
-            foreach (string c in chars)
-            {
-                string first = c == "saz" ? "rav" : RandomNum.SelectRandomWeighted(new List<string>() { "com", "rav" }, _ => 1);
-                List<string> rolesRemaining = roles.Where(r => r != first).Shuffle();
-                ItemLocations.Values.First(t => t.ID.StartsWith("z_ran_" + c) && ItemLocations[t.ID].Traits.Contains("Same"))
-                    .SetSourceItem($"rol_{c}_{first}", 1);
-
-                ItemLocations.Values.Where(t => ItemLocations[t.ID].GetItem(false).Value.Item1.StartsWith("rol_" + c) && !ItemLocations[t.ID].Traits.Contains("Same")).ForEach(t =>
-                {
-                    ItemLocations[t.ID].SetSourceItem($"rol_{c}_{rolesRemaining[0]}", 1);
-                    rolesRemaining.RemoveAt(0);
-                });
-            }
-
-            RandomNum.ClearRand();
+            return;
         }
 
-        ShuffleShopKeys();
+        FF13Flags.Items.ShuffleRoles.SetRand();
+        string[] roles = { "com", "rav", "sen", "syn", "sab", "med" };
+        foreach (string character in new[] { "lig", "fan", "hop", "saz", "sno", "van" })
+        {
+            string firstRole = character == "saz" ? "rav" : RandomNum.SelectRandomWeighted(new List<string>() { "com", "rav" }, _ => 1);
+            List<string> remainingRoles = roles.Where(role => role != firstRole).Shuffle();
+            List<FF13ItemLocation> roleLocations = ItemLocations.Values
+                .Where(location => location.ID.StartsWith($"z_ran_{character}_")).ToList();
+            roleLocations.Single(location => location.Traits.Contains("Same")).SetSourceItem($"rol_{character}_{firstRole}", 1);
+            int roleIndex = 0;
+            foreach (FF13ItemLocation location in roleLocations.Where(location => !location.Traits.Contains("Same")))
+            {
+                location.SetSourceItem($"rol_{character}_{remainingRoles[roleIndex]}", 1);
+                roleIndex++;
+            }
+        }
+
+        RandomNum.ClearRand();
     }
 
     private void ShuffleShopKeys()
@@ -263,24 +336,34 @@ public partial class TreasureRando : Randomizer
             .SelectMany(FF13ItemReq.FindRequirements<FF13ItemReq>).ToList();
         requirements.ForEach(requirement => requirement.Resolve(Generator));
 
-        // Fixed keys can leave the first shop tier out of reach even with every movable item.
-        for (int attempt = 0; !CanReachCombatAreas(placer); attempt++)
+        bool canRerollRoles = FF13Flags.Items.ShuffleRoles.FlagEnabled
+            && (!FF13Flags.Items.Treasures.FlagEnabled || !FF13Flags.Items.KeyRoles.Enabled || !FF13Flags.Items.KeyInitRoles.Enabled);
+        bool canRerollShops = FF13Flags.Items.ShuffleShops.FlagEnabled || FF13Flags.Items.ShopContents.FlagEnabled;
+        for (int attempt = 0; !CanReachCombatRequirements(placer); attempt++)
         {
-            if (attempt >= 100 || !(FF13Flags.Items.ShuffleShops.FlagEnabled || FF13Flags.Items.ShopContents.FlagEnabled))
+            if (attempt >= 100 || (!canRerollRoles && !canRerollShops))
             {
                 throw new RandoException("The available roles, weapons and shop tiers cannot meet the combat requirements. Try another seed or allow more key items to move.", "Unreachable combat requirement");
             }
 
-            ShuffleShopKeys();
-            Generator.Get<ShopRando>().Randomize();
-            foreach (ShopItemReq requirement in requirements.OfType<ShopItemReq>())
+            if (canRerollRoles)
             {
-                requirement.Resolve(Generator);
+                ShuffleRoleItems();
+            }
+
+            if (canRerollShops)
+            {
+                ShuffleShopKeys();
+                Generator.Get<ShopRando>().Randomize();
+                foreach (ShopItemReq requirement in requirements.OfType<ShopItemReq>())
+                {
+                    requirement.Resolve(Generator);
+                }
             }
         }
     }
 
-    private bool CanReachCombatAreas(FF13ItemPlacer placer)
+    private bool CanReachCombatRequirements(FF13ItemPlacer placer)
     {
         ProgressionState state = new();
         List<FF13ItemLocation> remaining = ItemLocations.Values.Where(location => !location.Traits.Contains("Missable")).ToList();
@@ -289,7 +372,7 @@ public partial class TreasureRando : Randomizer
         {
             previousCount = remaining.Count;
             state.AreasAccessible = AreaGraph.GetAllAccessibleAreas("Initial", state).Select(area => area.Name).ToHashSet();
-            if (state.AreasAccessible.Count == AreaGraph.Areas.Count)
+            if (state.AreasAccessible.Count == AreaGraph.Areas.Count && !remaining.OfType<FF13EventLocation>().Any())
             {
                 return true;
             }
@@ -334,14 +417,11 @@ public partial class TreasureRando : Randomizer
         }
     }
 
-    public bool IsRepeatableAllowed(string location)
-    {
-        return IsInitRole(location) || IsOtherRole(location) || IsEidolon(location) || ItemLocations[location].GetItem(true).Value.Item1 == "key_ctool" || IsGysahlReins(location);
-    }
-
     public bool IsImportantKeyItem(string location)
     {
-        return ItemLocations[location].Traits.Contains("Party") || IsInitRole(location) || IsOtherRole(location) || IsStage(location) || IsEidolon(location) || IsShop(location) || IsGysahlReins(location);
+        string itemId = ItemLocations[location].GetItem(true).Value.Item;
+        return (Generator.Get<EquipRando>().itemData.TryGetValue(itemId, out ItemData item) && item.IsCustomKey)
+            || IsInitRole(location) || IsOtherRole(location) || IsStage(location) || IsEidolon(location) || IsShop(location) || IsGysahlReins(location);
     }
     public bool IsInitRole(string t)
     {
@@ -387,34 +467,47 @@ public partial class TreasureRando : Randomizer
         Dictionary<string, HTMLPage> pages = base.GetDocumentation();
         HTMLPage page = new("Item Locations", "template/documentation.html");
 
-        page.HTMLElements.Add(new Table("Item Locations", (new string[] { "Name", "New Contents" }).ToList(), (new int[] { 50, 50 }).ToList(), ItemLocations.Values.Select(t =>
-        {
-            string itemID = ItemLocations[t.ID].GetItem(false).Value.Item1;
-            string name = GetItemName(itemID);
-            string reqsDisplay = t.Requirements.GetDisplay(GetItemName);
-            if (reqsDisplay.StartsWith("(") && reqsDisplay.EndsWith(")"))
-            {
-                reqsDisplay = reqsDisplay.Substring(1, reqsDisplay.Length - 2);
-            }
-
-            string location = $"{ItemLocations[t.ID].Name}";
-
-            TableCellMultiple nameCell = new(new List<string>());
-            nameCell.Elements.Add($"<div style=\"margin-right: auto\">{t.Areas[0]} - {location}</div>");
-            if (reqsDisplay != ItemReq.TRUE.GetDisplay())
-            {
-                nameCell.Elements.Add(new IconTooltip("common/images/lock_white_48dp.svg", "Requires: " + reqsDisplay).ToString());
-            }
-
-            return (new object[] { nameCell, $"{name} x {ItemLocations[t.ID].GetItem(false).Value.Item2}" }).ToList();
-        }).ToList(), "itemlocations"));
-
+        List<List<object>> rows = ItemLocations.Values
+            .Where(location => location is not FF13EventLocation)
+            .Select(CreateItemLocationRow).ToList();
+        page.HTMLElements.Add(new Table("Item Locations", ["Name", "New Contents", "Sphere"], [45, 45, 10], rows, "itemlocations"));
         pages.Add("item_locations", page);
         return pages;
     }
 
+    private List<object> CreateItemLocationRow(FF13ItemLocation location)
+    {
+        string locationName = $"{string.Join("/", location.Areas)} - {location.Name}";
+        TableCellMultiple nameCell = new([]);
+        nameCell.Elements.Add($"<div style=\"margin-right: auto\">{System.Net.WebUtility.HtmlEncode(locationName)}</div>");
+        if (!string.IsNullOrEmpty(location.LocationImagePath))
+        {
+            nameCell.Elements.Add(new IconTooltip("common/images/map_white_48dp.svg", $"<img src='common/images/locations/{location.LocationImagePath}.jpg' height='200px'/>").ToString());
+        }
+
+        string requirements = location.Requirements.GetDisplay(GetItemName);
+        if (requirements.StartsWith("(") && requirements.EndsWith(")"))
+        {
+            requirements = requirements[1..^1];
+        }
+
+        if (requirements != ItemReq.TRUE.GetDisplay())
+        {
+            nameCell.Elements.Add(new IconTooltip("common/images/lock_white_48dp.svg", "Requires: " + System.Net.WebUtility.HtmlEncode(requirements)).ToString());
+        }
+
+        var contents = location.GetItem(false).Value;
+        string sphere = ItemPlacer?.SphereCalculator.Spheres.TryGetValue(location, out int sphereNumber) == true ? sphereNumber.ToString() : "N/A";
+        return [nameCell, $"{GetItemName(contents.Item)} x {contents.Amount}", sphere];
+    }
+
     private string GetItemName(string itemID)
     {
+        if (ItemLocations.TryGetValue(itemID, out FF13ItemLocation location) && location is FF13EventLocation)
+        {
+            return location.Name;
+        }
+
         EquipRando equipRando = Generator.Get<EquipRando>();
         TextRando textRando = Generator.Get<TextRando>();
         string name;

@@ -1,6 +1,5 @@
 ﻿using Bartz24.Data;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
@@ -11,39 +10,6 @@ namespace Bartz24.FF13;
 
 public class DataStoreLYB : DataStore
 {
-    private byte[] baseData;
-    public Dictionary<int, string> EnemyCharasets { get; set; } = new();
-    public override byte[] Data
-    {
-        get
-        {
-            byte[] data = baseData;
-            foreach (KeyValuePair<int, string> pair in EnemyCharasets)
-            {
-                data.SetString(pair.Key, pair.Value, 16);
-            }
-
-            return data;
-        }
-        set
-        {
-            baseData = value;
-
-            foreach (int i in Data.FindPattern("00 00 00 01 6D"))
-            {
-                string charaset = baseData.ReadString(i + 4);
-
-                // Check that the string contains only a-Z, 0-9, and _.
-                if (charaset.Any(c => !((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')))
-                {
-                    continue;
-                }
-
-                EnemyCharasets.Add(i + 4, charaset);
-            }
-        }
-    }
-
     public override int GetDefaultLength()
     {
         return -1;
@@ -53,22 +19,22 @@ public class DataStoreLYB : DataStore
     {
         int anchorOffset = FindInstancePositionOffset(anchorName);
         int[] relatedOffsets = relatedNames.Select(FindInstancePositionOffset).ToArray();
-        Vector3 origin = MemoryMarshal.Read<Vector3>(baseData.AsSpan(anchorOffset));
+        Vector3 origin = MemoryMarshal.Read<Vector3>(Data.AsSpan(anchorOffset));
         foreach (int relatedOffset in relatedOffsets)
         {
-            Span<byte> position = baseData.AsSpan(relatedOffset);
+            Span<byte> position = Data.AsSpan(relatedOffset);
             Vector3 relativePosition = MemoryMarshal.Read<Vector3>(position) - origin;
             Vector3 newPosition = destination + relativePosition;
             MemoryMarshal.Write(position, in newPosition);
         }
 
-        MemoryMarshal.Write(baseData.AsSpan(anchorOffset), in destination);
+        MemoryMarshal.Write(Data.AsSpan(anchorOffset), in destination);
     }
 
     private int FindInstancePositionOffset(string instanceName)
     {
-        int payloadOffset = BitConverter.ToUInt16(baseData, 0x0E);
-        ReadOnlySpan<byte> payload = baseData.AsSpan(payloadOffset);
+        int payloadOffset = BitConverter.ToUInt16(Data, 0x0E);
+        ReadOnlySpan<byte> payload = Data.AsSpan(payloadOffset);
         int objectCount = BitConverter.ToUInt16(payload[0x0A..]);
         int objectTable = BitConverter.ToInt32(payload[0x14..]);
         byte[] name = Encoding.ASCII.GetBytes(instanceName + "\0");

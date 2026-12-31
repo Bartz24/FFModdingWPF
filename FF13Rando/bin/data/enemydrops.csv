@@ -1,22 +1,22 @@
 ﻿ID,Index,Name,Location,Required Items,Traits,Linked IDs
-m129,0,Manasvin Warmech 1 Drop,Hanging Edge,,Repeatable,
-m129_01,0,Manasvin Warmech 2 Drop,Hanging Edge,,Repeatable,
-m203,0,Anima Drop,Pulse Vestige,,Repeatable,
-m130,0,Manasvin Warmech 3 Drop,Lake Bresha,,Repeatable,
-m048_s1,0,Garuda Interceptor Drop,Lake Bresha,,Repeatable,m048_s2
-m012_2,0,Dreadnought Drop,Vile Peaks,,Repeatable,m012
-m097,0,Aster Protoflorian Drop,Gapra Whitewood,,Repeatable,m097_f|m097_i|m097_t|m097_w
-m233,0,Enlil Drop,Sunleth Waterscape,,Repeatable,m233_a
-m234,0,Enki Drop,Sunleth Waterscape,,Repeatable,m234_a
-m019_x1,0,Ushumgal Subjugator 1 Drop,Palumpolum after Snow and Shiva,,Repeatable,m019_x1_berserk
-m019,0,Ushumgal Subjugator 2 Drop,Palumpolum after Snow and Shiva,,Repeatable,
-m020,0,Havoc Skytank Drop,Palumpolum after Snow and Shiva,,Repeatable,m020_x1
-m049,0,Kalavinka Striker 1 Drop,Palamecia,,Repeatable,
-m049_2,0,Kalavinka Striker 2 Drop,Palamecia,,Repeatable,
-m300,0,Barthandelus 1 Drop,Palamecia,,Repeatable,m300_hard
-m232,0,Cid Raines Drop,Fifth Ark,,Repeatable,m232_atk|m232_def|m232_full|m232_hlr
-m210,0,Dahaka Drop,Taejin's Tower,,,m210_f|m210_i|m210_x1|m210_z
-m310,0,Barthandelus 2 Drop,Oerba,,,m310_s1
-m154_ez,0,Proudclad 1 Drop,Eden after Anavatapta Warmech,,Repeatable,m154_ez_pw
-m154,0,Proudclad 2 Drop,Eden after Anavatapta Warmech,,Repeatable,m154_pw|m154_x1|m154_x1_pw
-m137,0,Tiamat Eliminator Drop,Orphan's Cradle,,Repeatable,m137_x1
+m129,0,Manasvin Warmech 1 Drop,Hanging Edge,,,
+m129_01,0,Manasvin Warmech 2 Drop,Hanging Edge,,,
+m203,0,Anima Drop,Pulse Vestige,OR(ABILITYTRAIT(Ranged|1)|SHOP(it_potion)|ABILITYTRAIT(Healing|1)|SUMMON(3)),,
+m130,0,Manasvin Warmech 3 Drop,Lake Bresha,I(Defeat Manasvin 3),,
+m048_s1,0,Garuda Interceptor Drop,Lake Bresha,AND(I(Defeat Manasvin 3)|I(Defeat Garuda)),,m048_s2
+m012_2,0,Dreadnought Drop,Vile Peaks,AND(I(Defeat Pantheron x4)|I(Defeat Dreadnought)),,m012
+m097,0,Aster Protoflorian Drop,Gapra Whitewood,I(Chapter 5 Fights),,m097_f|m097_i|m097_t|m097_w
+m233,0,Enlil Drop,Sunleth Waterscape,I(Chapter 6 Fights),,m233_a
+m234,0,Enki Drop,Sunleth Waterscape,I(Chapter 6 Fights),,m234_a
+m019_x1,0,Ushumgal Subjugator 1 Drop,Palumpolum,AND(I(Chapter 7 Fights)|I(Defeat Shiva Stadium)|I(Defeat Ushumgal 1)),,m019_x1_berserk
+m019,0,Ushumgal Subjugator 2 Drop,Palumpolum,AND(I(Chapter 7 Fights)|I(Defeat Shiva Stadium)|I(Defeat Ushumgal 1)|I(Defeat Ushumgal 2)),,
+m020,0,Havoc Skytank Drop,Palumpolum,AND(I(Chapter 7 Fights)|I(Defeat Shiva Stadium)|I(Defeat Ushumgal 1)|I(Defeat Ushumgal 2)),,m020_x1
+m049,0,Kalavinka Striker 1 Drop,Palamecia,I(Defeat Kalavinka),,
+m049_2,0,Kalavinka Striker 2 Drop,Palamecia,I(Defeat Kalavinka),,
+m300,0,Barthandelus 1 Drop,Palamecia,I(Defeat Kalavinka),,m300_hard
+m232,0,Cid Raines Drop,Fifth Ark,AND(I(Chapter 10 Fights)|I(Defeat Cid)),,m232_atk|m232_def|m232_full|m232_hlr
+m210,0,Dahaka Drop,Taejin's Tower,AND(I(Clear Missions 24-26)|I(Defeat Dahaka)),,m210_f|m210_i|m210_x1|m210_z
+m310,0,Barthandelus 2 Drop,Oerba,I(Defeat Barthandelus 2),,m310_s1
+m154_ez,0,Proudclad 1 Drop,Eden,I(Defeat Proudclad 1),,m154_ez_pw
+m154,0,Proudclad 2 Drop,Eden,AND(I(Defeat Proudclad 1)|I(Defeat Proudclad 2)),,m154_pw|m154_x1|m154_x1_pw
+m137,0,Tiamat Eliminator Drop,Orphan's Cradle,I(Chapter 13 Fights),,m137_x1

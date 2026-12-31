@@ -185,7 +185,7 @@
       "FlagID": "Enemies",
       "FlagProperties": [
         {
-          "SelectedValue": "Allow Other Enemies - Low",
+          "SelectedValue": "Randomize Each Enemy with New Enemies [EXPERIMENTAL]",
           "ID": "EnemyVariety"
         },
         {

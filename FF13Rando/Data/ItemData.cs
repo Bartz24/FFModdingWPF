@@ -19,6 +19,7 @@ public class ItemData : CSVDataRow, IItem
     public string DefaultShop { get; set; }
     [RowIndex(6)]
     public List<string> Traits { get; set; }
+    public bool IsCustomKey => Traits.Contains("Party") || Traits.Contains("Chapter") || Traits.Contains("Paling") || Traits.Contains("MissionRank") || Traits.Contains("Wrath");
     public int SortIndex { get; set; }
     [RowIndex(7)]
     public int OverrideBuy { get; set; }

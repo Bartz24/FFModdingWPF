@@ -33,8 +33,22 @@ public class FF13RecruitmentTests
         AreaGraph graph = new(generator);
         graph.ReadFromCSVs(Path.Combine(DataDirectory, "areas.csv"), Path.Combine(DataDirectory, "areaConnections.csv"));
         graph.VerifyIntegrity();
-        CollectionAssert.AreEquivalent(members.Select(member => member.ID).ToArray(), battles.Select(battle =>
-            graph.Connections.Single(connection => connection.ToAreaName == battle.Areas.Single())
-                .Requirements.GetPossibleRequirements().Single()).ToArray());
+        Dictionary<string, FF13EventLocation> events = new();
+        FileHelpers.ReadCSVFile(Path.Combine(DataDirectory, "fakeChecks.csv"), row => events.Add(row[0], new(generator, row)), FileHelpers.CSVFileHeader.HasHeader);
+        List<string> requiredMembers = new();
+        foreach (BattleDropData battle in battles)
+        {
+            string eidolon = battle.Name[..^" Drop".Length];
+            FF13EventLocation defeat = events[$"Defeat {eidolon}"];
+            Assert.IsTrue(battle.Requirements.GetPossibleRequirements().Contains(defeat.ID), battle.Name);
+            Assert.AreEqual(battle.Areas.Single(), defeat.Areas.Single());
+            IEnumerable<AmountItemReq> itemRequirements = defeat.Requirements is AmountItemReq member
+                ? [member]
+                : defeat.Requirements.GetOf<AmountItemReq>();
+            requiredMembers.Add(itemRequirements.SelectMany(requirement => requirement.GetPossibleRequirements())
+                .Single(item => item.StartsWith("key_chr_")));
+        }
+
+        CollectionAssert.AreEquivalent(members.Select(member => member.ID).ToArray(), requiredMembers);
     }
 }

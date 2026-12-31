@@ -46,7 +46,7 @@ public partial class EquipRando : Randomizer
             {
                 SortIndex = itemData.Count
             };
-            if (i.Traits.Contains("Party"))
+            if (i.IsCustomKey)
             {
                 if (Generator is FF13ManualSeedGenerator)
                 {
@@ -104,13 +104,18 @@ public partial class EquipRando : Randomizer
         textRando.mainSysUS.Add(items["ap_item"].sItemNameStringId, "AP Item{End}{StraightLine}AP Items{End}{Article}an");
         textRando.mainSysUS.Add(items["ap_item"].sHelpStringId, "Archipelago Manual Item");
 
-        foreach (ItemData member in itemData.Values.Where(item => item.Traits.Contains("Party")))
+        foreach (ItemData key in itemData.Values.Where(item => item.IsCustomKey))
         {
-            DataStoreItem item = items[member.ID];
-            item.sItemNameStringId = "$" + member.ID;
-            item.sHelpStringId = "$" + member.ID + "h";
-            textRando.mainSysUS.Add(item.sItemNameStringId, member.Name);
-            textRando.mainSysUS.Add(item.sHelpStringId, $"{member.Name} joins the party.");
+            DataStoreItem item = items[key.ID];
+            item.sItemNameStringId = "$" + key.ID;
+            item.sHelpStringId = "$" + key.ID + "h";
+            textRando.mainSysUS.Add(item.sItemNameStringId, key.Name);
+            string help = key.Traits.Contains("Party") ? $"{key.Name} will join the party."
+                : key.Traits.Contains("MissionRank") ? "Unlocks the next mission rank in order from D to C, B, and A."
+                : key.Traits.Contains("Wrath") ? $"Opens the path to the Narthex. Requires {FF13Flags.Items.NarthexRequirement} of {FF13Flags.Items.WrathCount}."
+                : key.Traits.Contains("Paling") ? "Removes the paling on the Archylte Steppe."
+                : "Allows entry to the chapter from the {Italic}Lindblum{Italic}.";
+            textRando.mainSysUS.Add(item.sHelpStringId, help);
         }
 
         RandomizeEquipmentPassivesAndStats();

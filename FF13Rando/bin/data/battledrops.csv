@@ -1,17 +1,17 @@
 ﻿ID,Name,Location,Required Items,Traits
-btsc02001,Pantherons Drop,Pulse Vestige,,Repeatable
-btsc03038,Garuda Interceptor Drop,Lake Bresha,,Repeatable
-btsc03037,Shiva Drop,Lake Bresha after Shiva,,Repeatable|Eidolon
-btsc04026,Dreadnought Drop,Vile Peaks,,Repeatable
-btsc04036,Odin Drop,Vile Peaks after Odin,,Repeatable|Eidolon
-btsc06022,Feral Behemoth Drop,Gapra Whitewood,,Repeatable
-btsc06046,Aster Protoflorian Drop,Gapra Whitewood,,Repeatable
-btsc07042,Havoc Skytank Drop,Palumpolum after Snow and Shiva,,Repeatable
-btsc08008,Midlight Reaper Drop,Nautilus,,Repeatable
-btsc08012,Brynhildr Drop,Nautilus after Brynhildr,,Repeatable|Eidolon
-btsc10039,Cid Raines Drop,Fifth Ark,,Repeatable
-btsc10060,Bahamut Drop,Fifth Ark after Bahamut,,Repeatable|Eidolon
-btsc11100,Alexander Drop,Vallis Media after Alexander,,Eidolon
-btsc11412,Hecatoncheir Drop,Mah'habara after Hecatoncheir,,Eidolon
-btsc12001,Anavatapta Warmech Drop,Eden after Anavatapta Warmech,,Repeatable
-btsc12042,Proudclad 2 Drop,Eden after Anavatapta Warmech,,Repeatable
+btsc02001,Pantherons Drop,Pulse Vestige,,
+btsc03038,Garuda Interceptor Drop,Lake Bresha,AND(I(Defeat Manasvin 3)|I(Defeat Garuda)),
+btsc03037,Shiva Drop,Lake Bresha,AND(I(Defeat Manasvin 3)|I(Defeat Garuda)|I(Defeat Shiva)),Eidolon
+btsc04026,Dreadnought Drop,Vile Peaks,AND(I(Defeat Pantheron x4)|I(Defeat Dreadnought)),
+btsc04036,Odin Drop,Vile Peaks,AND(I(Defeat Pantheron x4)|I(Defeat Dreadnought)|I(Defeat Odin)),Eidolon
+btsc06022,Feral Behemoth Drop,Gapra Whitewood,I(Chapter 5 Fights),
+btsc06046,Aster Protoflorian Drop,Gapra Whitewood,I(Chapter 5 Fights),
+btsc07042,Havoc Skytank Drop,Palumpolum,AND(I(Chapter 7 Fights)|I(Defeat Shiva Stadium)|I(Defeat Ushumgal 1)|I(Defeat Ushumgal 2)),
+btsc08008,Midlight Reaper Drop,Nautilus,I(Chapter 8 Fights),
+btsc08012,Brynhildr Drop,Nautilus,AND(I(Chapter 8 Fights)|I(Defeat Brynhildr)),Eidolon
+btsc10039,Cid Raines Drop,Fifth Ark,AND(I(Chapter 10 Fights)|I(Defeat Cid)),
+btsc10060,Bahamut Drop,Fifth Ark,AND(I(Chapter 10 Fights)|I(Defeat Cid)|I(Defeat Bahamut)),Eidolon
+btsc11100,Alexander Drop,Vallis Media,I(Defeat Alexander),Eidolon
+btsc11412,Hecatoncheir Drop,Mah'habara,I(Defeat Hecatoncheir),Eidolon
+btsc12001,Anavatapta Warmech Drop,Eden,,
+btsc12042,Proudclad 2 Drop,Eden,AND(I(Defeat Proudclad 1)|I(Defeat Proudclad 2)),

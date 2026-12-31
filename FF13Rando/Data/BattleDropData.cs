@@ -1,44 +1,18 @@
-﻿using Bartz24.FF13;
+using Bartz24.FF13;
 using Bartz24.RandoWPF;
-using System.Collections.Generic;
 
 namespace FF13Rando;
 
-public class BattleDropData : FF13ItemLocation, IDataStoreItemProvider<DataStoreBtScene>
+public class BattleDropData : TreasureData
 {
-    [RowIndex(0)]
-    public override string ID { get; set; }
-    [RowIndex(1)]
-    public override string Name { get; set; }
-    public override string LocationImagePath { get; set; }
-    [RowIndex(3)]
-    public override ItemReq Requirements { get; set; }
-    [RowIndex(4)]
-    public override List<string> Traits { get; set; }
-    [RowIndex(2)]
-    public override List<string> Areas { get; set; }
-
     public BattleDropData(SeedGenerator generator, string[] row) : base(generator, row)
     {
     }
 
-    public override void SetItem(string newItem, int newCount)
+    public void MoveToTreasure(TreasureRando treasureRando, DataStoreBtScene battle)
     {
-        LogSetItem(newItem, newCount);
-        DataStoreBtScene s = GetItemData(false);
-        s.sDrop100Id = newItem;
-        s.u8NumDrop100 = (byte)newCount;
-    }
-
-    protected override (string Item, int Amount)? GetStoredItem(bool orig)
-    {
-        DataStoreBtScene s = GetItemData(orig);
-        return (s.sDrop100Id, s.u8NumDrop100);
-    }
-
-    public DataStoreBtScene GetItemData(bool orig)
-    {
-        BattleRando battleRando = Generator.Get<BattleRando>();
-        return orig ? battleRando.btsceneOrig[ID] : battleRando.btscene[ID];
+        treasureRando.AddTreasure(ID, battle.sDrop100Id, battle.u8NumDrop100);
+        battle.sDrop100Id = "";
+        battle.u8NumDrop100 = 0;
     }
 }

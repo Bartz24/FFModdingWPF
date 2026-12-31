@@ -62,5 +62,5 @@ public class HPItemReq : FF13ItemReq
         };
     }
 
-    public override string GetDisplay(Func<string, string> itemNameFunc) => $"{minimumHP}+ HP by Crystarium stage {MaxStage}";
+    public override string GetDisplay(Func<string, string> itemNameFunc) => $"{minimumHP} HP by Stage {MaxStage}";
 }

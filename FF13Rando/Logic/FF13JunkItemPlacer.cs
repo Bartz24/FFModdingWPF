@@ -1,4 +1,5 @@
 using Bartz24.RandoWPF;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -34,5 +35,21 @@ public class FF13JunkItemPlacer : JunkItemPlacer<FF13ItemLocation>
         }
 
         return ModifyAmount((repItem, orig.Amount));
+    }
+
+    protected override (string Item, int Amount) ModifyAmount((string Item, int Amount) item)
+    {
+        var newItem = base.ModifyAmount(item);
+        int newAmount = newItem.Amount;
+        EquipRando equipRando = Generator.Get<EquipRando>();
+        if (equipRando.itemData.TryGetValue(item.Item, out ItemData itemData))
+        {
+            if (itemData.Category == "Accessory")
+            {
+                newAmount = Math.Max((int)Math.Round(Math.Sqrt(newItem.Amount) / 1.8), 1);
+            }
+        }
+
+        return (newItem.Item, newAmount);
     }
 }

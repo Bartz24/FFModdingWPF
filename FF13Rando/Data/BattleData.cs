@@ -16,6 +16,9 @@ public class BattleData : CSVDataRow
     public string MissionID { get; set; }
     [RowIndex(5)]
     public List<string> Traits { get; set; }
+
+    public string ZoneId => Charasets[0].Substring(7, 3);
+
     public BattleData(string[] row) : base(row)
     {
     }

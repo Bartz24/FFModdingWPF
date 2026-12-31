@@ -1,8 +1,6 @@
-using Bartz24.FF13;
 using Bartz24.RandoWPF;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace FF13Rando;
 
@@ -16,15 +14,8 @@ public class AbilityItemReq : FF13ItemReq
     {
         CrystariumRando crystarium = generator.Get<CrystariumRando>();
         abilityName = crystarium.abilityData.GetValueOrDefault(Value)?.Name ?? Value;
-        foreach (var (character, nodes) in crystarium.crystariums)
-        {
-            string member = character[..3];
-            foreach (DataStoreCrystarium node in nodes.Values.Where(node => node.iType == CrystariumType.Ability && node.sAbility == Value && node.iStage <= MaxStage))
-            {
-                yield return And(Item($"key_chr_{member}"), RoleUnlock(member, node.iRole), StageUnlock(node.iStage));
-            }
-        }
+        return GetAbilityAlternatives(crystarium, abilityId => abilityId == Value);
     }
 
-    public override string GetDisplay(Func<string, string> itemNameFunc) => $"{abilityName ?? Value} by Crystarium stage {MaxStage}";
+    public override string GetDisplay(Func<string, string> itemNameFunc) => $"{abilityName ?? Value} by Stage {MaxStage}";
 }

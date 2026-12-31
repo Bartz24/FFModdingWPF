@@ -1,70 +1,44 @@
-﻿using Bartz24.FF13;
+using Bartz24.FF13;
 using Bartz24.RandoWPF;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FF13Rando;
 
-public class EnemyDropData : FF13ItemLocation, IDataStoreItemProvider<DataStoreBtCharaSpec>
+public class EnemyDropData : TreasureData
 {
-    [RowIndex(0)]
-    public override string ID { get; set; }
-    [RowIndex(1)]
-    public int Index { get; set; }
-    [RowIndex(2)]
-    public override string Name { get; set; }
-    public override string LocationImagePath { get; set; }
-    [RowIndex(4)]
-    public override ItemReq Requirements { get; set; }
-    [RowIndex(5)]
-    public override List<string> Traits { get; set; }
-    [RowIndex(3)]
-    public override List<string> Areas { get; set; }
-    [RowIndex(6)]
-    public List<string> LinkedIDs { get; set; }
+    public int Index { get; }
+    public List<string> LinkedIDs { get; }
 
-    public EnemyDropData(SeedGenerator generator, string[] row) : base(generator, row)
+    public EnemyDropData(SeedGenerator generator, string[] row) : base(generator, [row[0], row[2], row[3], row[4], row[5]])
     {
+        Index = int.Parse(row[1]);
+        LinkedIDs = row[6].Split('|', StringSplitOptions.RemoveEmptyEntries).ToList();
     }
 
-    public override void SetItem(string newItem, int newCount)
+    public void MoveToTreasure(TreasureRando treasureRando, DataStoreWDB<DataStoreBtCharaSpec> enemies)
     {
-        LogSetItem(newItem, newCount);
-        DataStoreBtCharaSpec s = GetItemData(false);
-        if (Index == 0)
+        DataStoreBtCharaSpec enemy = enemies[ID];
+        treasureRando.AddTreasure(ID, Index == 0 ? enemy.sDropItem0 : enemy.sDropItem1, enemy.u8NumDrop);
+        foreach (string enemyId in LinkedIDs.Prepend(ID))
         {
-            s.sDropItem0 = newItem;
+            DataStoreBtCharaSpec variant = enemies[enemyId];
+            if (Index == 0)
+            {
+                variant.sDropItem0 = "";
+                variant.u16DropChance0 = 0;
+            }
+            else
+            {
+                variant.sDropItem1 = "";
+                variant.u16DropChance1 = 0;
+            }
+
+            if (string.IsNullOrEmpty(variant.sDropItem0) && string.IsNullOrEmpty(variant.sDropItem1))
+            {
+                variant.u8NumDrop = 0;
+            }
         }
-        else
-        {
-            s.sDropItem1 = newItem;
-        }
-
-        if (s.u8NumDrop > 0)
-        {
-            s.u8NumDrop = (byte)newCount;
-        }
-
-        // Set linked items
-        EnemyRando enemyRando = Generator.Get<EnemyRando>();
-        TreasureRando treasureRando = Generator.Get<TreasureRando>();
-        LinkedIDs.ForEach(other =>
-        {
-            DataStoreBtCharaSpec otherEnemy = enemyRando.btCharaSpec[other];
-            otherEnemy.sDropItem0 = s.sDropItem0;
-            otherEnemy.sDropItem1 = s.sDropItem1;
-            otherEnemy.u8NumDrop = s.u8NumDrop;
-        });
-    }
-
-    protected override (string Item, int Amount)? GetStoredItem(bool orig)
-    {
-        DataStoreBtCharaSpec s = GetItemData(orig);
-        return (Index == 0 ? s.sDropItem0 : s.sDropItem1, s.u8NumDrop);
-    }
-
-    public DataStoreBtCharaSpec GetItemData(bool orig)
-    {
-        EnemyRando enemyRando = Generator.Get<EnemyRando>();
-        return orig ? enemyRando.btCharaSpecOrig[ID] : enemyRando.btCharaSpec[ID];
     }
 }
